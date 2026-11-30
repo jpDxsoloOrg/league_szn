@@ -1,4 +1,4 @@
-# League SZN
+# Szn League Wrestling
 
 A serverless web application for managing a WWE 2K league with standings, championships, matches, tournaments, events, challenges, promos, statistics, and more.
 
@@ -185,7 +185,7 @@ league_szn/
 
 ### Overview
 
-League SZN uses AWS Cognito with email-based sign-in and a 3-tier role hierarchy:
+Szn League Wrestling uses AWS Cognito with email-based sign-in and a 3-tier role hierarchy:
 
 ```
 Wrestler (lowest) --> Moderator --> Admin (highest)
@@ -450,7 +450,7 @@ To add an HTTP endpoint, add an entry to the domain's `routes` table (merged in 
 
 ## Database Schema
 
-League SZN uses 17 DynamoDB tables with on-demand (PAY_PER_REQUEST) billing.
+Szn League Wrestling uses 17 DynamoDB tables with on-demand (PAY_PER_REQUEST) billing.
 
 ### Core Tables
 

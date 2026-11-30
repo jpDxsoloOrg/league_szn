@@ -222,7 +222,7 @@ describe('App', () => {
     const { container } = render(<App />);
     await screen.findByTestId('match-search');
     expect(container.querySelector('.App')).toHaveAttribute('data-section', 'events');
-    expect(document.title).toBe('nav.tabs.matches | League SZN');
+    expect(document.title).toBe('nav.tabs.matches | Szn League Wrestling');
   });
 
   it.each([

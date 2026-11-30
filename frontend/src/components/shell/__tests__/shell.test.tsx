@@ -52,7 +52,7 @@ describe('ShellSidebar', () => {
     mockUseAuth.mockReturnValue(SIGNED_OUT);
     renderAt('/standings', <ShellSidebar />);
 
-    expect(screen.getByRole('link', { name: 'League SZN' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Szn League Wrestling' })).toHaveAttribute('href', '/');
   });
 
   it('lists every section with its pages, and no Admin for a wrestler', () => {

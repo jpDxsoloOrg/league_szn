@@ -1,6 +1,6 @@
 # Install the App
 
-League SZN can live on your home screen like an app. It opens full screen, without the browser's address bar, and it is the same site with the same account. There is nothing to download from an app store.
+Szn League Wrestling can live on your home screen like an app. It opens full screen, without the browser's address bar, and it is the same site with the same account. There is nothing to download from an app store.
 
 ## Android (Chrome)
 
@@ -8,7 +8,7 @@ League SZN can live on your home screen like an app. It opens full screen, witho
 2. Open the **Me** tab (it is labelled **Sign In** if you aren't signed in) and tap **Install app**. If you don't see it, open Chrome's **⋮** menu and tap **Install app** or **Add to Home screen**.
 3. Confirm with **Install**.
 
-The League SZN icon appears on your home screen and in your app list.
+The Szn League Wrestling icon appears on your home screen and in your app list.
 
 ## iPhone and iPad (Safari)
 

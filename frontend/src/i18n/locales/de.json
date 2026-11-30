@@ -63,7 +63,7 @@
   },
   "auth": {
     "signInTitle": "Anmelden",
-    "signInSubtitle": "Melde dich an, um auf League SZN zuzugreifen",
+    "signInSubtitle": "Melde dich an, um auf Szn League Wrestling zuzugreifen",
     "email": "E-Mail",
     "password": "Passwort",
     "enterEmail": "E-Mail eingeben",
@@ -73,7 +73,7 @@
     "noAccount": "Noch kein Konto?",
     "signUpLink": "Registrieren",
     "createAccount": "Konto erstellen",
-    "joinSubtitle": "Tritt League SZN bei",
+    "joinSubtitle": "Tritt Szn League Wrestling bei",
     "confirmPassword": "Passwort bestätigen",
     "enterConfirmPassword": "Passwort bestätigen",
     "passwordPlaceholder": "Min. 8 Zeichen, Groß-/Kleinbuchstaben, Zahl",
@@ -3176,7 +3176,7 @@
     }
   },
   "search": {
-    "title": "League SZN durchsuchen",
+    "title": "Szn League Wrestling durchsuchen",
     "open": "Suche öffnen",
     "launcher": "Liga durchsuchen",
     "placeholder": "Wrestler, Events, Faktionen, Seiten suchen",
@@ -4811,7 +4811,7 @@
   "pwa": {
     "install": {
       "action": "App installieren",
-      "description": "Öffne League SZN vom Startbildschirm aus, im Vollbild wie eine App.",
+      "description": "Öffne Szn League Wrestling vom Startbildschirm aus, im Vollbild wie eine App.",
       "iosHint": "Tippe auf Teilen (oder auf ••• und dann Teilen) und dann auf „Zum Home-Bildschirm“."
     }
   },

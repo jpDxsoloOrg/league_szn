@@ -1,7 +1,7 @@
 # WWE 2K League - Project Documentation for Claude
 
 ## Project Overview
-A serverless web application for managing a WWE 2K league with player standings, championships, matches, and tournaments.
+A serverless web application for managing **Szn League Wrestling (SLW)**, a WWE 2K league with player standings, championships, matches, and tournaments.
 
 ## Tech Stack
 

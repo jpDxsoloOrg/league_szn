@@ -1,5 +1,5 @@
 /*
- * League SZN service worker kill switch.
+ * Szn League Wrestling service worker kill switch.
  *
  * Not registered by the app. Deploy it AS /sw.js only when the service worker
  * has to be removed, for example when rolling back to a build that has no

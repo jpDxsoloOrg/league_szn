@@ -122,7 +122,7 @@ function renderSignoff(text: string): string {
 }
 
 export function generateMatchCardHtml(data: MatchCardData, matches: MatchSlot[]): string {
-  const header = renderHeader('League SZN Presents', data.showName || "Tonight's Card", data.division, '');
+  const header = renderHeader('Szn League Wrestling Presents', data.showName || "Tonight's Card", data.division, '');
 
   const openingScene = data.openingSceneSetting.trim()
     ? `\n<p class="ann-doc__scene">${esc(data.openingSceneSetting.trim())}</p>`
@@ -174,7 +174,7 @@ export function generateMatchCardHtml(data: MatchCardData, matches: MatchSlot[])
 
 export function generateBreakingNewsHtml(data: BreakingNewsData): string {
   const banner = renderBanner('BREAKING NEWS', 'alert');
-  const header = renderHeader('League SZN Official Statement', data.headline, '', data.dateText);
+  const header = renderHeader('Szn League Wrestling Official Statement', data.headline, '', data.dateText);
 
   const tagsHtml = data.tags.length
     ? `<div class="ann-doc__tags">
@@ -211,7 +211,7 @@ export function generateBreakingNewsHtml(data: BreakingNewsData): string {
   const footer = `
 <footer class="ann-doc__footer">
   <p class="ann-doc__tagline">${esc(data.footerTagline || 'Zero tolerance. No exceptions.')}</p>
-  ${renderSignoff('League SZN Official &mdash; Office of the General Manager')}
+  ${renderSignoff('Szn League Wrestling Official &mdash; Office of the General Manager')}
 </footer>`;
 
   return `<article class="ann-doc">${banner}${header}
@@ -222,7 +222,7 @@ ${subjectSection}${bodyHtml}${infoBox}${quoteSection}${footer}
 export function generateMediaPackageHtml(data: MediaPackageData): string {
   if (data.format === 'video') {
     const banner = renderBanner('Video Package', 'alert');
-    const header = renderHeader('League SZN Exclusive', data.title, '', data.dateText);
+    const header = renderHeader('Szn League Wrestling Exclusive', data.title, '', data.dateText);
     const videoSrc = toMediaUrl(data.mediaUrl.trim());
 
     const videoBox = `
@@ -232,7 +232,7 @@ export function generateMediaPackageHtml(data: MediaPackageData): string {
 
     const footer = `
 <footer class="ann-doc__footer">
-  ${renderSignoff('League SZN Official &mdash; Office of the General Manager')}
+  ${renderSignoff('Szn League Wrestling Official &mdash; Office of the General Manager')}
 </footer>`;
 
     return `<article class="ann-doc">${banner}${header}${videoBox}${footer}
@@ -241,7 +241,7 @@ export function generateMediaPackageHtml(data: MediaPackageData): string {
 
   // Poster format
   const banner = renderBanner('OFFICIAL ANNOUNCEMENT', 'official');
-  const header = renderHeader('League SZN Official Statement', data.title, data.subtitle, data.dateText);
+  const header = renderHeader('Szn League Wrestling Official Statement', data.title, data.subtitle, data.dateText);
 
   const imageSrc = data.mediaUrl.trim();
   const imageAlt = data.title.trim() || 'Poster';
@@ -256,7 +256,7 @@ export function generateMediaPackageHtml(data: MediaPackageData): string {
   const footer = `
 <footer class="ann-doc__footer">
   ${credit}
-  ${renderSignoff('League SZN Official | Office of the Commissioner')}
+  ${renderSignoff('Szn League Wrestling Official | Office of the Commissioner')}
 </footer>`;
 
   return `<article class="ann-doc">${banner}${header}${imageBlock}${footer}

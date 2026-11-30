@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "League SZN",
-  "short_name": "League SZN",
-  "description": "Standings, shows, titles and rivalries for the League SZN WWE 2K league.",
+  "name": "Szn League Wrestling",
+  "short_name": "SLW",
+  "description": "Standings, shows, titles and rivalries for the Szn League Wrestling WWE 2K league.",
   "lang": "en",
   "dir": "ltr",
   "start_url": "/",
