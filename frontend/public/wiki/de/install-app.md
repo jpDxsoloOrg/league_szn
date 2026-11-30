@@ -1,6 +1,6 @@
 # App installieren
 
-Du kannst League SZN wie eine App auf deinen Startbildschirm legen. Sie öffnet sich im Vollbild, ohne die Adressleiste des Browsers, und es ist dieselbe Seite mit demselben Konto. Aus einem App Store musst du nichts herunterladen.
+Du kannst Szn League Wrestling wie eine App auf deinen Startbildschirm legen. Sie öffnet sich im Vollbild, ohne die Adressleiste des Browsers, und es ist dieselbe Seite mit demselben Konto. Aus einem App Store musst du nichts herunterladen.
 
 ## Android (Chrome)
 

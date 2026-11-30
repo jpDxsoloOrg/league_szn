@@ -1,5 +1,5 @@
 /*
- * League SZN service worker.
+ * Szn League Wrestling service worker.
  *
  * Plain JavaScript, copied as-is by Vite from public/ and served at /sw.js with
  * no-cache, so browsers see a new version on the next navigation after a deploy.
@@ -26,7 +26,7 @@
  * in docs/dev-journal/2026-11-site-redesign.md, and public/sw-kill.js.
  */
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_PREFIX = 'league-szn-';
 const PRECACHE_NAME = `${CACHE_PREFIX}precache-${CACHE_VERSION}`;
 const ASSET_CACHE_NAME = `${CACHE_PREFIX}assets-${CACHE_VERSION}`;

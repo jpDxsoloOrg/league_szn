@@ -28,7 +28,7 @@ vi.mock('react-i18next', () => ({
     t: (key: string) => {
       const map: Record<string, string> = {
         'auth.signInTitle': 'Sign In',
-        'auth.signInSubtitle': 'Sign in to access League SZN',
+        'auth.signInSubtitle': 'Sign in to access Szn League Wrestling',
         'auth.email': 'Email',
         'auth.password': 'Password',
         'auth.enterEmail': 'Enter your email',
@@ -98,7 +98,7 @@ describe('Login', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sign In' })).toBeInTheDocument();
-    expect(screen.getByText('Sign in to access League SZN')).toBeInTheDocument();
+    expect(screen.getByText('Sign in to access Szn League Wrestling')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Sign Up' })).toHaveAttribute('href', '/signup');
   });
 

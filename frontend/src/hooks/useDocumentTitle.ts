@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const BASE_TITLE = 'League SZN';
+const BASE_TITLE = 'Szn League Wrestling';
 
 function formatTitle(pageTitle: string): string {
   return pageTitle ? `${pageTitle} | ${BASE_TITLE}` : BASE_TITLE;
@@ -24,7 +24,7 @@ export function useRouteTitle(pageTitle: string): void {
 
 /**
  * Sets the document title for the current page.
- * @param pageTitle - The page-specific title (e.g. "Standings"). Resulting title: "{pageTitle} | League SZN"
+ * @param pageTitle - The page-specific title (e.g. "Standings"). Resulting title: "{pageTitle} | Szn League Wrestling"
  * @param options - If { fullTitle: true }, use pageTitle as the entire title with no suffix.
  */
 export function useDocumentTitle(

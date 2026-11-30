@@ -63,7 +63,7 @@
   },
   "auth": {
     "signInTitle": "Sign In",
-    "signInSubtitle": "Sign in to access League SZN",
+    "signInSubtitle": "Sign in to access Szn League Wrestling",
     "email": "Email",
     "password": "Password",
     "enterEmail": "Enter your email",
@@ -73,7 +73,7 @@
     "noAccount": "Don't have an account?",
     "signUpLink": "Sign Up",
     "createAccount": "Create Account",
-    "joinSubtitle": "Join League SZN",
+    "joinSubtitle": "Join Szn League Wrestling",
     "confirmPassword": "Confirm Password",
     "enterConfirmPassword": "Confirm your password",
     "passwordPlaceholder": "Min 8 chars, uppercase, lowercase, number",
@@ -3184,7 +3184,7 @@
     }
   },
   "search": {
-    "title": "Search League SZN",
+    "title": "Search Szn League Wrestling",
     "open": "Open search",
     "launcher": "Search the league",
     "placeholder": "Search wrestlers, events, factions, pages",
@@ -4819,7 +4819,7 @@
   "pwa": {
     "install": {
       "action": "Install app",
-      "description": "Open League SZN from your home screen, full screen like an app.",
+      "description": "Open Szn League Wrestling from your home screen, full screen like an app.",
       "iosHint": "Tap Share (or •••, then Share), then Add to Home Screen."
     }
   },

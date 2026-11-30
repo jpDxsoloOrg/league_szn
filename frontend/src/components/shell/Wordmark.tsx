@@ -2,20 +2,14 @@ import { Link } from 'react-router-dom';
 import './Wordmark.css';
 
 /** Product name, a proper noun in every language. */
-const BRAND_NAME = 'League SZN';
-const BRAND_MARK = 'SZN';
-const BRAND_LEAD = 'League';
+const BRAND_NAME = 'Szn League Wrestling';
+const LOGO_SRC = '/images/brand/logo-header.webp';
 
-/** Booking-desk wordmark: a slanted plate with the mark, then the name. */
+/** Header logo: the SLW artwork, linking home. The link carries the name for screen readers. */
 export default function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label={BRAND_NAME}>
-      <span className="wordmark__plate" aria-hidden="true">
-        <span className="wordmark__mark">{BRAND_MARK}</span>
-      </span>
-      <span className="wordmark__name" aria-hidden="true">
-        {BRAND_LEAD} <span className="wordmark__name-accent">{BRAND_MARK}</span>
-      </span>
+      <img className="wordmark__logo" src={LOGO_SRC} alt="" width={153} height={52} />
     </Link>
   );
 }

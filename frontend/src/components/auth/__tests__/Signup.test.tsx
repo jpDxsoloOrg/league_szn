@@ -15,7 +15,7 @@ vi.mock('react-i18next', () => ({
     t: (key: string) => {
       const map: Record<string, string> = {
         'auth.createAccount': 'Create Account',
-        'auth.joinSubtitle': 'Join League SZN',
+        'auth.joinSubtitle': 'Join Szn League Wrestling',
         'auth.email': 'Email',
         'auth.password': 'Password',
         'auth.confirmPassword': 'Confirm Password',
@@ -119,7 +119,7 @@ describe('Signup', () => {
     renderSignup();
 
     expect(screen.getByRole('heading', { name: 'Create Account' })).toBeInTheDocument();
-    expect(screen.getByText('Join League SZN')).toBeInTheDocument();
+    expect(screen.getByText('Join Szn League Wrestling')).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
     expect(screen.getByLabelText('Player Name')).toBeInTheDocument();
     expect(screen.getByLabelText('PSN ID')).toBeInTheDocument();

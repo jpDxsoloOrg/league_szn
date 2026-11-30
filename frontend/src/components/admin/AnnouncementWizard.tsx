@@ -857,7 +857,7 @@ export default function AnnouncementWizard({ onClose, onPublished }: Announcemen
                       setBreakingNewsData((d) => ({ ...d, bodyText: e.target.value }))
                     }
                     rows={8}
-                    placeholder={`League SZN management has confirmed...\n\nSeparate paragraphs with a blank line.`}
+                    placeholder={`Szn League Wrestling management has confirmed...\n\nSeparate paragraphs with a blank line.`}
                   />
                   <span className="wizard-field-hint">Separate paragraphs with a blank line.</span>
                 </div>
