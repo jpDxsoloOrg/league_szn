@@ -7,7 +7,7 @@ import {
   isLiveStreamActive,
   LIVE_STREAM_TITLE_MAX_LENGTH,
   toPublicLiveStream,
-  TWITCH_CHANNEL_RE,
+  parseTwitchChannel,
   type PublicLiveStream,
 } from '../../lib/liveStream';
 
@@ -50,10 +50,11 @@ export const handler: APIGatewayProxyHandler = async (event) => {
     if (body.channel !== undefined) {
       if (typeof body.channel !== 'string') return badRequest('channel must be a string');
       const trimmed = body.channel.trim();
-      if (trimmed !== '' && !TWITCH_CHANNEL_RE.test(trimmed)) {
-        return badRequest('channel must be a Twitch login: 4-25 letters, digits or underscores');
+      const login = trimmed === '' ? '' : parseTwitchChannel(trimmed);
+      if (login === null) {
+        return badRequest('channel must be a Twitch login (4-25 letters, digits or underscores) or a twitch.tv link');
       }
-      channel = trimmed.toLowerCase();
+      channel = login;
     }
 
     let title = current.title;

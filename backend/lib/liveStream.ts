@@ -6,7 +6,19 @@ export const LIVE_STREAM_MAX_MS = LIVE_STREAM_MAX_HOURS * 60 * 60 * 1000;
 
 /** Twitch logins: 4-25 letters, digits or underscores. */
 export const TWITCH_CHANNEL_RE = /^[A-Za-z0-9_]{4,25}$/;
+/** A channel link such as https://www.twitch.tv/name, twitch.tv/name/ or m.twitch.tv/name?ref=x. */
+const TWITCH_CHANNEL_URL_RE = /^(?:https?:\/\/)?(?:(?:www|m)\.)?twitch\.tv\/([^/?#\s]+)\/?(?:[?#].*)?$/i;
 export const LIVE_STREAM_TITLE_MAX_LENGTH = 120;
+
+/**
+ * Reads a bare login, "@login", or a channel link and returns the lowercase
+ * login, or null when no valid login is in it.
+ */
+export function parseTwitchChannel(input: string): string | null {
+  const trimmed = input.trim().replace(/^@/, '');
+  const login = TWITCH_CHANNEL_URL_RE.exec(trimmed)?.[1] ?? trimmed;
+  return TWITCH_CHANNEL_RE.test(login) ? login.toLowerCase() : null;
+}
 
 /** What GET /live-stream returns. */
 export interface PublicLiveStream {
