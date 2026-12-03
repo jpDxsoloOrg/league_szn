@@ -211,6 +211,11 @@ const STAFF_ROUTES = [
   'POST /fines/{entryId}/rescind',
   // ECO-14
   'GET /players/{playerId}/ledger',
+  // Bonuses and the staff finances page
+  'POST /players/{playerId}/bonuses',
+  'POST /bonuses/{entryId}/rescind',
+  'GET /admin/economy/balances',
+  'GET /admin/economy/ledger',
 
   // INJ-08
   'GET /injuries',

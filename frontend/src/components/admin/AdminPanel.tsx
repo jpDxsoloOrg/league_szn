@@ -43,6 +43,7 @@ const TAB_COMPONENTS: Record<AdminTab, LazyExoticComponent<ComponentType>> = {
   transfers: lazy(() => import('./ManageTransfers')),
   // ECO-12
   contracts: lazy(() => import('./ManageContracts')),
+  finances: lazy(() => import('./ManageFinances')),
   'tag-teams': lazy(() => import('./ManageTagTeams')),
   factions: lazy(() => import('./ManageFactions')),
   seasons: lazy(() => import('./ManageSeasons')),

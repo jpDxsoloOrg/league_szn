@@ -642,7 +642,7 @@ components:
         sortKey: { type: string, description: '\`createdAt#entryId\`' }
         kind:
           type: string
-          enum: [perMatchPay, winBonus, salary, fine, fineRescinded, purchase, refund, gmAdjust, reversal]
+          enum: [perMatchPay, winBonus, salary, fine, fineRescinded, purchase, refund, gmAdjust, reversal, bonus, bonusRescinded]
         amount: { type: integer, description: Signed amount }
         balanceAfter: { type: integer }
         refType: { type: string }
@@ -661,7 +661,7 @@ components:
         sortKey: { type: string }
         kind:
           type: string
-          enum: [perMatchPay, winBonus, salary, fine, fineRescinded, purchase, refund, gmAdjust, reversal]
+          enum: [perMatchPay, winBonus, salary, fine, fineRescinded, purchase, refund, gmAdjust, reversal, bonus, bonusRescinded]
         amount: { type: integer, description: Signed amount }
         balanceAfter: { type: integer }
         refType: { type: string }
@@ -763,6 +763,56 @@ components:
         fine: { $ref: '#/components/schemas/LedgerEntry' }
         balance: { type: integer }
         alreadyApplied: { type: boolean }
+
+    BonusResult:
+      type: object
+      required: [entry, balance, alreadyApplied]
+      properties:
+        entry: { $ref: '#/components/schemas/LedgerEntry' }
+        balance: { type: integer }
+        alreadyApplied: { type: boolean }
+
+    RescindBonusResult:
+      type: object
+      required: [entry, bonus, balance, alreadyApplied]
+      properties:
+        entry: { $ref: '#/components/schemas/LedgerEntry' }
+        bonus: { $ref: '#/components/schemas/LedgerEntry' }
+        balance: { type: integer }
+        alreadyApplied: { type: boolean }
+
+    PlayerBalanceRow:
+      type: object
+      required: [playerId, name, currentWrestler, balance, deactivated]
+      properties:
+        playerId: { type: string }
+        name: { type: string }
+        currentWrestler: { type: string }
+        imageUrl: { type: string }
+        balance: { type: integer }
+        deactivated: { type: boolean }
+
+    BalancesResult:
+      type: object
+      required: [players, total]
+      properties:
+        players: { type: array, items: { $ref: '#/components/schemas/PlayerBalanceRow' } }
+        total: { type: integer, description: Sum of every listed balance }
+
+    LedgerFeedResult:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/LedgerEntry'
+              - type: object
+                required: [playerName]
+                properties:
+                  playerName: { type: string }
+        nextCursor: { type: string, description: Pass back as \`cursor\` for older entries }
 
     DisciplineActionResult:
       type: object
@@ -4760,6 +4810,98 @@ paths:
         '403': { description: 'Forbidden', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
         '404': { description: 'Fine not found', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
         '409': { description: 'The balance changed while saving; try again', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
+  /players/{playerId}/bonuses:
+    post:
+      tags: [Players]
+      summary: Pay a bonus (Admin, Moderator)
+      description: >-
+        Posts one positive \`bonus\` entry with a reason the player sees, and
+        notifies them. Resending the same \`requestId\` pays once (200 with
+        \`alreadyApplied: true\`).
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - { name: playerId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, reason]
+              properties:
+                amount: { type: integer, minimum: 1, maximum: 1000000 }
+                reason: { type: string, maxLength: 500 }
+                matchId: { type: string }
+                requestId: { type: string, maxLength: 100 }
+      responses:
+        '201': { description: Paid, content: { application/json: { schema: { $ref: '#/components/schemas/BonusResult' } } } }
+        '200': { description: Already paid, content: { application/json: { schema: { $ref: '#/components/schemas/BonusResult' } } } }
+        '400': { description: 'Bad amount, reason, matchId or requestId', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: 'Unauthorized', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 'Forbidden', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '404': { description: 'Player or match not found', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '409': { description: 'The balance changed while saving; try again', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
+  /bonuses/{entryId}/rescind:
+    post:
+      tags: [Players]
+      summary: Take back a bonus (Admin, Moderator)
+      description: >-
+        Posts a \`bonusRescinded\` entry for minus the bonus amount. A bonus is
+        taken back at most once; a repeat returns 200 with \`alreadyApplied: true\`.
+        The balance may go below zero. The body is optional.
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - { name: entryId, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                note: { type: string, maxLength: 500 }
+      responses:
+        '201': { description: Rescinded, content: { application/json: { schema: { $ref: '#/components/schemas/RescindBonusResult' } } } }
+        '200': { description: Already rescinded, content: { application/json: { schema: { $ref: '#/components/schemas/RescindBonusResult' } } } }
+        '400': { description: 'The entry is not a bonus, or a bad note', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: 'Unauthorized', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 'Forbidden', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '404': { description: 'Bonus not found', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '409': { description: 'The balance changed while saving; try again', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
+  /admin/economy/balances:
+    get:
+      tags: [Admin]
+      summary: Every player's balance (Admin, Moderator)
+      description: Highest balance first, with the total across all players.
+      security: [{ BearerAuth: [] }]
+      responses:
+        '200': { description: Balances, content: { application/json: { schema: { $ref: '#/components/schemas/BalancesResult' } } } }
+        '401': { description: 'Unauthorized', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 'Forbidden', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
+  /admin/economy/ledger:
+    get:
+      tags: [Admin]
+      summary: League-wide money feed (Admin, Moderator)
+      description: >-
+        Ledger entries across every player, newest first. A page can be short,
+        even empty, while \`nextCursor\` is set.
+      security: [{ BearerAuth: [] }]
+      parameters:
+        - { name: kind, in: query, schema: { type: string }, description: Comma-separated ledger kinds }
+        - { name: playerId, in: query, schema: { type: string } }
+        - { name: from, in: query, schema: { type: string, format: date }, description: Inclusive UTC date }
+        - { name: to, in: query, schema: { type: string, format: date }, description: Inclusive UTC date }
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses:
+        '200': { description: One page, content: { application/json: { schema: { $ref: '#/components/schemas/LedgerFeedResult' } } } }
+        '400': { description: 'Bad kind, date, limit or cursor', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '401': { description: 'Unauthorized', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '403': { description: 'Forbidden', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
 
   # ── Companies ─────────────────────────────────────────────────────
 

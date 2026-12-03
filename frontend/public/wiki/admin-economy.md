@@ -53,6 +53,19 @@ The **Free Agents** page is public, and you can offer a contract straight from i
 
 Admins and Moderators can fine and mark no-shows. A fine can push a player into debt. They get a notification, and the shop stays locked for them until their balance is back to zero or more.
 
+## Bonuses
+
+Use the **Bonus** button on the player's row in [Manage Players](admin-manage-players) or on the **Finances** page. Enter an amount and a reason. The player gets a notification with the reason, and it shows in their wallet history. **Past bonuses** lists them, and **Take back** reverses one. Taking a bonus back can push the player into debt.
+
+Admins and Moderators can pay bonuses.
+
+## Finances
+
+**Finances** (under the economy admin pages) is where staff see the money. Players never see it.
+
+- **Balances**: every player's balance, highest first, with the total held by players and how many are in debt. Deactivated players are hidden unless you tick **Show deactivated players**. Each row has **History**, **Bonus** and **Fines**.
+- **Payouts**: every payment, bonus, fine, purchase and correction across the league, newest first. Filter by type (**Earnings** covers match pay, win bonuses, salary and bonuses), by player and by date. The line above the table adds up what's shown: how much was paid in and taken out.
+
 ## GM interference queue
 
 Players can pay up front for **GM interference** and ask for anything. Their requests wait in **Admin → GM Interference**. It shows **Pending** requests by default; switch the filter to see the rest.

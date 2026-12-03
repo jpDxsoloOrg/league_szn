@@ -1,52 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { LucideIcon } from 'lucide-react';
-import {
-  Banknote,
-  CalendarClock,
-  Gavel,
-  RotateCcw,
-  ShoppingCart,
-  SlidersHorizontal,
-  Trophy,
-  Undo2,
-} from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import {
-  contractsApi,
-  type LedgerEntryKind,
-  type OwnLedgerEntry,
-} from '../../services/api/contracts.api';
+import { contractsApi, type OwnLedgerEntry } from '../../services/api/contracts.api';
 import Button from '../ui/Button';
 import EmptyState from '../ui/EmptyState';
 import Skeleton from '../ui/Skeleton';
+import { KIND_ICONS, KIND_LABELS } from './ledgerKinds';
 import { formatMoney } from './wallet';
 import './LedgerHistory.css';
 
 export const LEDGER_PAGE_SIZE = 25;
-
-const KIND_ICONS: Record<LedgerEntryKind, LucideIcon> = {
-  perMatchPay: Banknote,
-  winBonus: Trophy,
-  salary: CalendarClock,
-  fine: Gavel,
-  fineRescinded: Undo2,
-  purchase: ShoppingCart,
-  refund: RotateCcw,
-  gmAdjust: SlidersHorizontal,
-  reversal: Undo2,
-};
-
-const KIND_LABELS: Record<LedgerEntryKind, string> = {
-  perMatchPay: 'Match pay',
-  winBonus: 'Win bonus',
-  salary: 'Weekly salary',
-  fine: 'Fine',
-  fineRescinded: 'Fine cancelled',
-  purchase: 'Shop purchase',
-  refund: 'Refund',
-  gmAdjust: 'Balance correction',
-  reversal: 'Match pay reversed',
-};
 
 export interface LedgerHistoryProps {
   currencySymbol: string;

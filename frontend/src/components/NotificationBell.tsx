@@ -98,6 +98,8 @@ function economyNavigationPath(notification: AppNotification, economyEnabled: bo
     case 'fine_issued':
     case 'fine_rescinded':
     case 'balance_negative':
+    case 'bonus_issued':
+    case 'bonus_rescinded':
       path = MY_WALLET_PATH;
       break;
     default:

@@ -10,12 +10,28 @@ export const GM_STATUS_TONES: Record<GmInterferenceStatus, BadgeTone> = {
   refunded: 'neutral',
 };
 
-/** Fines (`fine` entries) and the ids of the fines already rescinded. */
-export function splitFines(entries: readonly ShopLedgerEntry[]): { fines: ShopLedgerEntry[]; rescinded: Set<string> } {
+/** Entries of `kind`, and the ids of those already undone by a `rescindKind` entry. */
+function splitRescindable(
+  entries: readonly ShopLedgerEntry[],
+  kind: string,
+  rescindKind: string,
+): { items: ShopLedgerEntry[]; rescinded: Set<string> } {
   const rescinded = new Set(
     entries
-      .filter((entry) => entry.kind === 'fineRescinded' && entry.refType === 'ledgerEntry' && entry.refId)
+      .filter((entry) => entry.kind === rescindKind && entry.refType === 'ledgerEntry' && entry.refId)
       .map((entry) => entry.refId as string),
   );
-  return { fines: entries.filter((entry) => entry.kind === 'fine'), rescinded };
+  return { items: entries.filter((entry) => entry.kind === kind), rescinded };
+}
+
+/** Fines (`fine` entries) and the ids of the fines already rescinded. */
+export function splitFines(entries: readonly ShopLedgerEntry[]): { fines: ShopLedgerEntry[]; rescinded: Set<string> } {
+  const { items, rescinded } = splitRescindable(entries, 'fine', 'fineRescinded');
+  return { fines: items, rescinded };
+}
+
+/** Bonuses (`bonus` entries) and the ids of the bonuses already taken back. */
+export function splitBonuses(entries: readonly ShopLedgerEntry[]): { bonuses: ShopLedgerEntry[]; rescinded: Set<string> } {
+  const { items, rescinded } = splitRescindable(entries, 'bonus', 'bonusRescinded');
+  return { bonuses: items, rescinded };
 }

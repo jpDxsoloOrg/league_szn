@@ -38,6 +38,7 @@ import HiddenBadge from './HiddenBadge';
 import PlayerDisciplineModal from './PlayerDisciplineModal';
 // ECO-14
 import { useSiteConfig } from '../../contexts/SiteConfigContext';
+import PlayerBonusModal from '../economy/PlayerBonusModal';
 import PlayerFinesModal from '../economy/PlayerFinesModal';
 import SourceLoadNotice from './SourceLoadNotice';
 import { settleSources } from './loadSources';
@@ -93,6 +94,7 @@ export default function ManagePlayers() {
   const [deleting, setDeleting] = useState(false);
   const [disciplinePlayer, setDisciplinePlayer] = useState<Player | null>(null);
   const [finesPlayer, setFinesPlayer] = useState<Player | null>(null);
+  const [bonusPlayer, setBonusPlayer] = useState<Player | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
   // Form state — FK-backed. The legacy `currentWrestler` / `alternateWrestler`
@@ -535,7 +537,10 @@ export default function ManagePlayers() {
           <Button variant="secondary" size="sm" onClick={() => handleEdit(player)}>{t('common.edit', 'Edit')}</Button>
           <Button variant="ghost" size="sm" onClick={() => setDisciplinePlayer(player)}>{t('discipline.admin.open')}</Button>
           {features.economy && (
-            <Button variant="ghost" size="sm" onClick={() => setFinesPlayer(player)}>{t('economyFines.open')}</Button>
+            <>
+              <Button variant="ghost" size="sm" onClick={() => setBonusPlayer(player)}>{t('economyBonus.open')}</Button>
+              <Button variant="ghost" size="sm" onClick={() => setFinesPlayer(player)}>{t('economyFines.open')}</Button>
+            </>
           )}
           <Button variant="ghost" size="sm" onClick={() => setPendingDelete(player)}>{t('common.delete', 'Delete')}</Button>
         </div>
@@ -777,6 +782,13 @@ export default function ManagePlayers() {
         <PlayerFinesModal
           player={finesPlayer ? { playerId: finesPlayer.playerId, name: nameOrUnnamed(finesPlayer.name, unnamedLabel) } : null}
           onClose={() => setFinesPlayer(null)}
+        />
+      )}
+
+      {features.economy && (
+        <PlayerBonusModal
+          player={bonusPlayer ? { playerId: bonusPlayer.playerId, name: nameOrUnnamed(bonusPlayer.name, unnamedLabel) } : null}
+          onClose={() => setBonusPlayer(null)}
         />
       )}
 

@@ -1914,6 +1914,8 @@ resources:
             AttributeType: S
           - AttributeName: entryId
             AttributeType: S
+          - AttributeName: kind
+            AttributeType: S
         KeySchema:
           - AttributeName: playerId
             KeyType: HASH
@@ -1924,6 +1926,16 @@ resources:
             KeySchema:
               - AttributeName: entryId
                 KeyType: HASH
+            Projection:
+              ProjectionType: ALL
+          # League-wide feed for the staff finances page, newest first per kind.
+          # Every entry has a kind, so no backfill is needed.
+          - IndexName: KindIndex
+            KeySchema:
+              - AttributeName: kind
+                KeyType: HASH
+              - AttributeName: sortKey
+                KeyType: RANGE
             Projection:
               ProjectionType: ALL
 

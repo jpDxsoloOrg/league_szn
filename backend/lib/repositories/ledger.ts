@@ -26,7 +26,9 @@ export type LedgerEntryKind =
   | 'purchase'
   | 'refund'
   | 'gmAdjust'
-  | 'reversal';
+  | 'reversal'
+  | 'bonus'
+  | 'bonusRescinded';
 
 export const LEDGER_ENTRY_KINDS: readonly LedgerEntryKind[] = [
   'perMatchPay',
@@ -38,6 +40,8 @@ export const LEDGER_ENTRY_KINDS: readonly LedgerEntryKind[] = [
   'refund',
   'gmAdjust',
   'reversal',
+  'bonus',
+  'bonusRescinded',
 ];
 
 /** What a posting is about, e.g. `{ type: 'match', id: matchId }`. */
@@ -108,6 +112,21 @@ export interface LedgerPage {
   items: LedgerEntry[];
   /** Opaque; pass back to get the next (older) page. Absent on the last page. */
   nextCursor?: string;
+}
+
+/** Filters for the league-wide ledger feed (staff finances page). */
+export interface LedgerFeedQuery {
+  /** Only these kinds; all kinds when absent or empty. */
+  kinds?: readonly LedgerEntryKind[];
+  /** Only this player's entries. */
+  playerId?: string;
+  /** Inclusive lower bound on `sortKey`, e.g. `2026-11-01`. */
+  from?: string;
+  /** Exclusive upper bound on `sortKey`, e.g. `2026-12-01`. */
+  to?: string;
+  /** `nextCursor` of the previous page. */
+  cursor?: string;
+  limit?: number;
 }
 
 export const LEDGER_DEFAULT_PAGE_SIZE = 50;
@@ -203,4 +222,30 @@ export interface LedgerRepository {
   getByIdempotencyKey(idempotencyKey: string): Promise<LedgerEntry | null>;
   /** One entry by id (EntryIdIndex; eventually consistent), or null. */
   getByEntryId(entryId: string): Promise<LedgerEntry | null>;
+  /**
+   * Entries across every player, newest first (KindIndex), filtered by kind,
+   * player and date. A page can come back short, even empty, with a
+   * `nextCursor` when the filters skipped rows. Throws on a malformed cursor.
+   */
+  listFeed(query: LedgerFeedQuery): Promise<LedgerPage>;
+}
+
+/** Feed cursors are the `sortKey` of the last entry returned: an ISO time, `#`, then an id. */
+export const LEDGER_FEED_CURSOR_PATTERN = /^\d{4}-\d{2}-\d{2}T[\d:.]+Z#[A-Za-z0-9-]{1,100}$/;
+
+export function assertFeedCursor(cursor: string | undefined): void {
+  if (cursor !== undefined && !LEDGER_FEED_CURSOR_PATTERN.test(cursor)) {
+    throw new Error('Invalid pagination cursor');
+  }
+}
+
+/**
+ * The `sortKey` window a feed page reads: `[lower, upper)`. The cursor and
+ * `to` are both exclusive upper bounds, so the lower of the two wins.
+ */
+export function feedWindow(query: Pick<LedgerFeedQuery, 'from' | 'to' | 'cursor'>): { lower: string; upper: string } {
+  const lower = query.from ?? '0';
+  const uppers = [query.to, query.cursor].filter((value): value is string => Boolean(value));
+  const upper = uppers.length > 0 ? uppers.sort()[0] : '9';
+  return { lower, upper };
 }

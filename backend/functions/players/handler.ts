@@ -15,6 +15,7 @@ import { handler as reactivatePlayerHandler } from './reactivatePlayer';
 import { handler as adjustBalanceHandler } from '../economy/adjustBalance';
 import { handler as getMyLedgerHandler } from './getMyLedger';
 import { issueFineHandler, rescindFineHandler } from '../economy/fines';
+import { issueBonusHandler, rescindBonusHandler } from '../economy/bonuses';
 import { handler as getPlayerLedgerHandler } from '../economy/getPlayerLedger';
 import { handler as getPlayerBuildHandler } from './getPlayerBuild';
 import { handler as getBuildRulesHandler } from './getBuildRules';
@@ -169,6 +170,20 @@ export const routes: ReadonlyArray<RouteConfig> = [
     resource: '/fines/{entryId}/rescind',
     method: 'POST',
     handler: rescindFineHandler,
+    access: STAFF,
+  },
+
+  // Bonuses: GM one-off payments, the opposite of fines.
+  {
+    resource: '/players/{playerId}/bonuses',
+    method: 'POST',
+    handler: issueBonusHandler,
+    access: STAFF,
+  },
+  {
+    resource: '/bonuses/{entryId}/rescind',
+    method: 'POST',
+    handler: rescindBonusHandler,
     access: STAFF,
   },
 

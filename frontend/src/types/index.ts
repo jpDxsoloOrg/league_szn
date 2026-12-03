@@ -749,7 +749,7 @@ export interface LiveStreamPatch {
 export type NotificationType = 'promo_mention' | 'challenge_received' | 'match_scheduled' | 'announcement' | 'stable_invitation' | 'tag_team_invitation' | 'tag_team_formed' | 'transfer_reviewed' | 'rivalry_reviewed' | 'rivalry_message' | 'rivalry_request' | 'rivalry_status_change' | 'strike_issued' | 'strike_removed' | 'account_reactivated'
   // ECO-13: contracts and the league economy
   | 'contract_offer' | 'contract_offer_accepted' | 'contract_offer_declined' | 'contract_offer_expired' | 'contract_released' | 'contract_completed'
-  | 'no_show_marked' | 'fine_issued' | 'fine_rescinded' | 'balance_negative'
+  | 'no_show_marked' | 'fine_issued' | 'fine_rescinded' | 'balance_negative' | 'bonus_issued' | 'bonus_rescinded'
   | 'progression_consideration' | 'progression_executed' | 'progression_milestone' | 'progression_goals_reset'
   // INJ-04: a recorded result injured the player
   | 'injury_sustained'

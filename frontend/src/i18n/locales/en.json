@@ -1202,7 +1202,8 @@
         "injuryConfig": "Injury & Stamina",
         "contracts": "Contracts",
         "dangerZone": "Danger Zone",
-        "episodes": "Manage Episodes"
+        "episodes": "Manage Episodes",
+        "finances": "Finances"
       },
       "groups": {
         "matchOps": "Match Operations",
@@ -1263,6 +1264,50 @@
         "importFailed": "Bulk import failed"
       },
       "update": "Update Location"
+    },
+    "finances": {
+      "title": "Finances",
+      "subtitle": "Every player's balance and every payment in the league. Only staff can see this page.",
+      "tabs": {
+        "balances": "Balances",
+        "payouts": "Payouts"
+      },
+      "summary": {
+        "total": "Total held by players",
+        "players": "Players",
+        "inDebt": "In debt"
+      },
+      "columns": {
+        "player": "Player",
+        "balance": "Balance",
+        "date": "Date",
+        "type": "Type",
+        "amount": "Amount",
+        "balanceAfter": "Balance after",
+        "note": "Note"
+      },
+      "filters": {
+        "type": "Type",
+        "allTypes": "All types",
+        "earnings": "Earnings (pay, salary, bonuses)",
+        "player": "Player",
+        "allPlayers": "All players",
+        "from": "From",
+        "to": "To",
+        "clear": "Clear filters"
+      },
+      "search": "Search players",
+      "showDeactivated": "Show deactivated players",
+      "deactivated": "Deactivated",
+      "history": "History",
+      "noPlayers": "No players match.",
+      "noEntries": "No money has moved for these filters.",
+      "noneYetMore": "Nothing on this page. Load more to keep looking.",
+      "loadMore": "Show older entries",
+      "shownTotals_one": "{{count}} entry shown: {{paidIn}} paid in, {{takenOut}} taken out.",
+      "shownTotals_other": "{{count}} entries shown: {{paidIn}} paid in, {{takenOut}} taken out.",
+      "balancesFailed": "Could not load balances.",
+      "feedFailed": "Could not load payouts."
     }
   },
   "announcements": {
@@ -3131,7 +3176,9 @@
       "purchase": "Shop purchase",
       "refund": "Refund",
       "gmAdjust": "Balance correction",
-      "reversal": "Match pay reversed"
+      "reversal": "Match pay reversed",
+      "bonus": "Bonus",
+      "bonusRescinded": "Bonus taken back"
     }
   },
   "notifications": {
@@ -4784,6 +4831,26 @@
       "undone": "{{name}}'s no-show was undone.",
       "failed": "Could not save the no-show."
     }
+  },
+  "economyBonus": {
+    "open": "Bonus",
+    "title": "Bonus: {{name}}",
+    "loadFailed": "Could not load everything. Bonuses may be missing from the list.",
+    "issueHeading": "Pay this player a bonus",
+    "amount": "Amount",
+    "reason": "Reason (shown to the player)",
+    "reasonHint": "The player is notified and sees this with the payment.",
+    "issue": "Pay {{name}}",
+    "issued": "{{name}} was paid a {{amount}} bonus.",
+    "issueFailed": "The bonus did not go through. Try again.",
+    "history": "Past bonuses",
+    "noBonuses": "No bonuses yet.",
+    "rescindedBadge": "Taken back",
+    "rescind": "Take back",
+    "rescindConfirm": "Take back this {{amount}} bonus? Their balance can go below zero.",
+    "rescindYes": "Take back",
+    "rescinded": "Bonus taken back.",
+    "rescindFailed": "Could not take the bonus back."
   },
   "injuries": {
     "badge": {

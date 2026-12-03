@@ -6,6 +6,7 @@ import { handler as exportDataHandler } from './exportData';
 import { handler as getHeatConfigHandler } from './getHeatConfig';
 import { handler as updateHeatConfigHandler } from './updateHeatConfig';
 import { handler as getEconomyConfigHandler } from './getEconomyConfig';
+import { getBalancesHandler, getLedgerFeedHandler } from '../economy/finances';
 import { handler as updateEconomyConfigHandler } from './updateEconomyConfig';
 import { handler as getEconomyCatalogHandler } from './getEconomyCatalog';
 import { handler as getInjuryConfigHandler } from './getInjuryConfig'; // INJ-01
@@ -80,6 +81,19 @@ export const routes: ReadonlyArray<RouteConfig> = [
     method: 'PUT',
     handler: updateEconomyConfigHandler,
     access: ADMIN_ONLY,
+  },
+  // Staff finances page: every balance and the league-wide money feed.
+  {
+    resource: '/admin/economy/balances',
+    method: 'GET',
+    handler: getBalancesHandler,
+    access: STAFF,
+  },
+  {
+    resource: '/admin/economy/ledger',
+    method: 'GET',
+    handler: getLedgerFeedHandler,
+    access: STAFF,
   },
   {
     resource: '/economy/catalog',

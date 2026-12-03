@@ -44,6 +44,10 @@ If a GM deletes a completed match, the pay and bonus for it are taken back, and 
 
 No contract? You're a **free agent**. You don't get match pay or a salary, but you still earn the league's **free agent win bonus** every time you win. Free agents show up on the **Free Agents** page, which is where the GMs look when they want to sign someone, so keep winning.
 
+## Bonuses
+
+A GM can pay you a one-off **bonus**, for example for match of the night. You get a notification with the reason, and it shows in your wallet history. If a bonus was paid by mistake, the GM can take it back.
+
 ## Fines and no-shows
 
 GMs can fine you for breaking the rules, for example spamming cheesy moves or abusing pause. A fine always comes with a reason, and you'll see it in your wallet history.
