@@ -21,7 +21,7 @@ Die Checkliste mit den einzelnen Zielen sehen nur du und die GMs. Alle anderen s
 
 - **Eigene Reaktionen zählen nicht.** Wenn du auf deine eigene Promo reagierst, bewegt sich dein Balken nicht. Nur Reaktionen anderer Nutzer zählen für dein Promo-Ziel.
 - **Versteckte Promos zählen nicht.** Wenn ein GM eine Promo versteckt, fällt sie aus deinem Fortschritt heraus.
-- **Nur abgeschlossene Kämpfe zählen.** Ein geplanter Kampf zählt, sobald ein GM das Ergebnis einträgt.
+- **Nur abgeschlossene Kämpfe zählen.** Ein geplanter Kampf zählt, sobald ein GM das Ergebnis einträgt. Ein Kampf, den die GMs mit der Match-Simulation entscheiden, zählt nicht für deine Call-up-Ziele.
 - **Nur deine Zeit bei den Young Boys zählt.** Der Fortschritt wird ab dem Tag gemessen, an dem du der Division beigetreten bist. Kämpfe und Promos von davor zählen nicht. So starten alle von derselben Linie.
 
 Der Fortschritt aktualisiert sich automatisch kurz nachdem ein Ergebnis eingetragen, ein Kampf bewertet oder auf eine Promo reagiert wurde. Wenn dein Balken hinterherhinkt, warte eine Minute und lade die Seite neu.

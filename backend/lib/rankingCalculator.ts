@@ -69,6 +69,8 @@ interface MatchRecord {
   matchFormat?: string;
   matchType?: string;
   completedAt?: string;
+  /** `simulation` when the official sim settled the match. */
+  resultSource?: string;
 }
 
 /** Aggregate win/loss totals for one entity (player or team) in the period. */
@@ -84,6 +86,20 @@ export interface EntityMatchResult {
   outcome: 'win' | 'loss' | 'draw';
   /** The entities this one beat. Empty unless `outcome` is `'win'`. */
   beatenIds: readonly string[];
+  /** The official sim settled it: a win counts SIM_WIN_WEIGHT of a played one. */
+  simulated?: boolean;
+}
+
+/**
+ * How much a simulated win counts towards a contender score, next to a played
+ * win's 1. Applies to win rate, the win-streak bonus, quality of wins and
+ * recency. The win still counts in `winsInPeriod` and the displayed streak.
+ */
+export const SIM_WIN_WEIGHT = 0.75;
+
+/** What one win is worth to the score: 1, or SIM_WIN_WEIGHT when simulated. */
+function winWeight(result: EntityMatchResult): number {
+  return result.simulated ? SIM_WIN_WEIGHT : 1;
 }
 
 /** A player row from the Players scan. */
@@ -369,7 +385,7 @@ function calculateTagTeamRankings(
       // results are cut at its division cut-off.
       if (countsSince(match, teamCutoff.get(side.tagTeamId))) {
         const results = teamResults.get(side.tagTeamId) ?? [];
-        results.push({ date: match.date, outcome, beatenIds });
+        results.push({ date: match.date, outcome, beatenIds, ...(match.resultSource === 'simulation' && { simulated: true }) });
         teamResults.set(side.tagTeamId, results);
       }
 
@@ -489,7 +505,12 @@ function emptyRanking(entityId: string): RankingResult {
 /** How `playerId` did in a singles-path match. */
 function playerResult(match: MatchRecord, playerId: string): EntityMatchResult {
   if (matchWinners(match).includes(playerId)) {
-    return { date: match.date, outcome: 'win', beatenIds: match.losers };
+    return {
+      date: match.date,
+      outcome: 'win',
+      beatenIds: match.losers,
+      ...(match.resultSource === 'simulation' && { simulated: true }),
+    };
   }
   // A player who neither won nor drew counts as having lost, as before.
   return { date: match.date, outcome: match.isDraw ? 'draw' : 'loss', beatenIds: [] };
@@ -521,6 +542,8 @@ export function calculatePlayerScore(
  *   qualityScore   * 0.25  -- average win-rate of defeated opponents
  *   recencyScore   * 0.15  -- exponentially-decayed weighting of recent results
  *
+ * A simulated win counts SIM_WIN_WEIGHT of a played win in every component.
+ *
  * `allStats` holds every entity's totals, used to rate beaten opponents.
  */
 export function scoreEntity(
@@ -531,15 +554,17 @@ export function scoreEntity(
   const wins = results.filter((result) => result.outcome === 'win');
   const totalMatches = results.length;
 
+  const weightedWins = wins.reduce((sum, win) => sum + winWeight(win), 0);
+
   // ----- Win Percentage (0-100) -----
-  const winPercentage = Math.min((wins.length / totalMatches) * 100, 100);
+  const winPercentage = Math.min((weightedWins / totalMatches) * 100, 100);
 
   // ----- Streak Bonus (0-100) -----
   const streak = streakFromResults(results);
   let streakBonus: number;
   if (streak > 0) {
-    // Win streak: 10 points per consecutive win, capped at 100
-    streakBonus = Math.min(streak * 10, 100);
+    // Win streak: 10 points per consecutive win (less for a simulated one), capped at 100
+    streakBonus = Math.min(weightedWinStreak(results, streak) * 10, 100);
   } else {
     // Loss streak: -5 points per consecutive loss, floored at 0
     streakBonus = Math.max(streak * 5, 0); // streak is negative, so streak * 5 <= 0
@@ -557,7 +582,7 @@ export function scoreEntity(
       for (const beatenId of win.beatenIds) {
         const opponentStats = allStats.get(beatenId);
         if (opponentStats && opponentStats.total > 0) {
-          totalOpponentWinPct += opponentStats.wins / opponentStats.total;
+          totalOpponentWinPct += (opponentStats.wins / opponentStats.total) * winWeight(win);
           opponentCount += 1;
         }
       }
@@ -585,7 +610,7 @@ export function scoreEntity(
     );
     const weight = Math.exp(-daysSinceMatch / RECENCY_DECAY_DAYS);
 
-    const isWin = result.outcome === 'win' ? 1 : 0;
+    const isWin = result.outcome === 'win' ? winWeight(result) : 0;
     weightedWinSum += isWin * weight;
     weightSum += weight;
   }
@@ -628,6 +653,14 @@ export function calculateCurrentStreak(
   playerId: string,
 ): number {
   return streakFromResults(matches.map((match) => playerResult(match, playerId)));
+}
+
+/** The current win streak of `streak` wins, with simulated wins counted at SIM_WIN_WEIGHT. */
+function weightedWinStreak(results: readonly EntityMatchResult[], streak: number): number {
+  return [...results]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, streak)
+    .reduce((sum, result) => sum + winWeight(result), 0);
 }
 
 /**

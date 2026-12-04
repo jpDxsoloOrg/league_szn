@@ -21,7 +21,7 @@ Only you and the GMs can see the goal-by-goal checklist. Everyone else sees just
 
 - **Self-reactions don't count.** Reacting to your own promo won't move your bar. Only reactions from other users count towards your promo goal.
 - **Hidden promos don't count.** If a GM hides a promo, it drops out of your progress.
-- **Only completed matches count.** A scheduled match adds to your bar once a GM records the result.
+- **Only completed matches count.** A scheduled match adds to your bar once a GM records the result. A match the GMs settle with the match sim doesn't count toward your call-up goals.
 - **Only your time in Young Boys counts.** Progress is measured from the day you joined the division. Matches and promos from before that don't count, so everyone starts from the same line.
 
 Progress updates automatically a few moments after a result is recorded, a match is rated or a promo gets a reaction. If your bar looks behind, give it a minute and refresh.

@@ -81,6 +81,7 @@ function toMatchInput(match: Match, playerId: string, hotRivalryIds: ReadonlySet
     matchOfTheNight: match.matchOfTheNight,
   };
   if (isHotAngleMatch(match, hotRivalryIds)) input.isHotAngle = true;
+  if (match.resultSource === 'simulation') input.isSimulated = true;
   return input;
 }
 

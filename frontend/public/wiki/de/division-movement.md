@@ -50,6 +50,10 @@ Du siehst nie eine Abstiegsanzeige oder eine Abstiegswarnung über dich selbst. 
 
 Ein großes Storyline-Match zu verlieren gehört zum Job, und dafür wirst du nie bestraft. Gehört ein Match zu einer **aktiven Rivalität, die Heiß oder Glühend heiß ist**, wird eine Niederlage darin einfach ignoriert, wenn die GMs auf schwache Form schauen. Sie zählt nicht als Niederlage, nicht bei deinen Niederlagen oder einer Serie ohne Sieg, und sie verlängert keine Niederlagenserie. Wenn du also in einer glühenden Fehde jemanden stark aussehen lässt: Verlier mit Stolz.
 
+### Simulierte Matches zählen nicht
+
+Ein Match, das die GMs mit der Match-Simulation entscheiden, zählt für kein Aufstiegs- oder Abstiegsziel, egal ob Sieg oder Niederlage, und auch nicht für deinen Platz in der Divisionstabelle am Saisonende, die die GMs für den Aufstieg nutzen. Es zählt nur als Aktivität: Nach einem simulierten Match giltst du trotzdem als zuletzt im Ring.
+
 Wie eine Rivalität heiß wird, steht unter [Wie Rivalitäts-Hitze funktioniert](rivalry-heat-explained).
 
 ## Tabellenzonen

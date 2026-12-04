@@ -26,6 +26,7 @@ import {
   calculatePlayerScore,
   calculateCurrentStreak,
   calculateRankingsForChampionship,
+  SIM_WIN_WEIGHT,
 } from '../rankingCalculator';
 
 // ─── Helpers ──────────────────────────────────────────────────────────
@@ -41,8 +42,10 @@ function makeMatch(overrides: {
   teams?: string[][];
   matchFormat?: string;
   isDraw?: boolean;
+  resultSource?: 'manual' | 'simulation';
 }) {
   return {
+    ...(overrides.resultSource ? { resultSource: overrides.resultSource } : {}),
     ...(overrides.teams ? { teams: overrides.teams } : {}),
     ...(overrides.matchFormat ? { matchFormat: overrides.matchFormat } : {}),
     ...(overrides.isDraw ? { isDraw: true } : {}),
@@ -250,6 +253,35 @@ describe('calculatePlayerScore', () => {
 });
 
 // ─── calculateRankingsForChampionship ────────────────────────────────
+
+describe('calculatePlayerScore with simulated wins', () => {
+  const allPlayers = new Map([
+    ['p1', { wins: 2, losses: 0, total: 2 }],
+    ['p2', { wins: 1, losses: 2, total: 3 }],
+  ]);
+  const results = (resultSource?: 'simulation') => [
+    makeMatch({ matchId: 'm1', date: daysAgo(1), winners: ['p1'], losers: ['p2'], resultSource }),
+    makeMatch({ matchId: 'm2', date: daysAgo(2), winners: ['p1'], losers: ['p2'] }),
+  ];
+
+  it('counts a simulated win at SIM_WIN_WEIGHT in every component', () => {
+    const played = calculatePlayerScore('p1', results(), allPlayers);
+    const simmed = calculatePlayerScore('p1', results('simulation'), allPlayers);
+
+    expect(SIM_WIN_WEIGHT).toBe(0.75);
+    expect(played.winPercentage).toBe(100);
+    expect(simmed.winPercentage).toBe(87.5);
+    expect(simmed.qualityScore).toBeCloseTo(played.qualityScore * (1 + SIM_WIN_WEIGHT) / 2, 1);
+    expect(simmed.recencyScore).toBeLessThan(played.recencyScore);
+    expect(simmed.rankingScore).toBeLessThan(played.rankingScore);
+  });
+
+  it('still counts the simulated win in the record and the displayed streak', () => {
+    const simmed = calculatePlayerScore('p1', results('simulation'), allPlayers);
+    expect(simmed.winsInPeriod).toBe(2);
+    expect(simmed.currentStreak).toBe(2);
+  });
+});
 
 describe('calculateCurrentStreak with draws', () => {
   const win = makeMatch({ matchId: 'w', date: daysAgo(3), winners: ['p1'], losers: ['p2'], participants: ['p1', 'p2'] });
