@@ -1202,7 +1202,8 @@
         "injuryConfig": "Verletzungen & Ausdauer",
         "contracts": "Verträge",
         "dangerZone": "Gefahrenzone",
-        "episodes": "Episoden verwalten"
+        "episodes": "Episoden verwalten",
+        "finances": "Finanzen"
       },
       "groups": {
         "matchOps": "Match-Operationen",
@@ -1263,6 +1264,50 @@
         "importFailed": "Massenimport fehlgeschlagen"
       },
       "update": "Ort aktualisieren"
+    },
+    "finances": {
+      "title": "Finanzen",
+      "subtitle": "Der Kontostand jedes Spielers und jede Zahlung der Liga. Nur das Team sieht diese Seite.",
+      "tabs": {
+        "balances": "Kontostände",
+        "payouts": "Zahlungen"
+      },
+      "summary": {
+        "total": "Gesamt bei Spielern",
+        "players": "Spieler",
+        "inDebt": "Im Minus"
+      },
+      "columns": {
+        "player": "Spieler",
+        "balance": "Kontostand",
+        "date": "Datum",
+        "type": "Art",
+        "amount": "Betrag",
+        "balanceAfter": "Kontostand danach",
+        "note": "Notiz"
+      },
+      "filters": {
+        "type": "Art",
+        "allTypes": "Alle Arten",
+        "earnings": "Einnahmen (Gage, Gehalt, Boni)",
+        "player": "Spieler",
+        "allPlayers": "Alle Spieler",
+        "from": "Von",
+        "to": "Bis",
+        "clear": "Filter zurücksetzen"
+      },
+      "search": "Spieler suchen",
+      "showDeactivated": "Deaktivierte Spieler zeigen",
+      "deactivated": "Deaktiviert",
+      "history": "Verlauf",
+      "noPlayers": "Keine passenden Spieler.",
+      "noEntries": "Für diese Filter wurde kein Geld bewegt.",
+      "noneYetMore": "Auf dieser Seite ist nichts. Lade mehr, um weiterzusuchen.",
+      "loadMore": "Ältere Einträge zeigen",
+      "shownTotals_one": "{{count}} Eintrag angezeigt: {{paidIn}} eingezahlt, {{takenOut}} abgezogen.",
+      "shownTotals_other": "{{count}} Einträge angezeigt: {{paidIn}} eingezahlt, {{takenOut}} abgezogen.",
+      "balancesFailed": "Kontostände konnten nicht geladen werden.",
+      "feedFailed": "Zahlungen konnten nicht geladen werden."
     }
   },
   "announcements": {
@@ -3131,7 +3176,9 @@
       "purchase": "Shop-Kauf",
       "refund": "Erstattung",
       "gmAdjust": "Korrektur",
-      "reversal": "Match-Gage storniert"
+      "reversal": "Match-Gage storniert",
+      "bonus": "Bonus",
+      "bonusRescinded": "Bonus zurückgenommen"
     }
   },
   "notifications": {
@@ -4784,6 +4831,26 @@
       "undone": "Der No-Show von {{name}} wurde rückgängig gemacht.",
       "failed": "Der No-Show konnte nicht gespeichert werden."
     }
+  },
+  "economyBonus": {
+    "open": "Bonus",
+    "title": "Bonus: {{name}}",
+    "loadFailed": "Nicht alles konnte geladen werden. In der Liste fehlen eventuell Boni.",
+    "issueHeading": "Diesem Spieler einen Bonus zahlen",
+    "amount": "Betrag",
+    "reason": "Grund (für den Spieler sichtbar)",
+    "reasonHint": "Der Spieler wird benachrichtigt und sieht dies bei der Zahlung.",
+    "issue": "{{name}} bezahlen",
+    "issued": "{{name}} hat einen Bonus von {{amount}} erhalten.",
+    "issueFailed": "Der Bonus ging nicht durch. Versuche es erneut.",
+    "history": "Bisherige Boni",
+    "noBonuses": "Noch keine Boni.",
+    "rescindedBadge": "Zurückgenommen",
+    "rescind": "Zurücknehmen",
+    "rescindConfirm": "Diesen Bonus von {{amount}} zurücknehmen? Der Kontostand kann unter null fallen.",
+    "rescindYes": "Zurücknehmen",
+    "rescinded": "Bonus zurückgenommen.",
+    "rescindFailed": "Der Bonus konnte nicht zurückgenommen werden."
   },
   "injuries": {
     "badge": {

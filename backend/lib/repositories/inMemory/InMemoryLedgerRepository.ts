@@ -1,5 +1,8 @@
 import {
+  assertFeedCursor,
   clampLedgerPageSize,
+  feedWindow,
+  type LedgerFeedQuery,
   type LedgerEntry,
   type LedgerIdempotencyRecord,
   type LedgerPage,
@@ -45,5 +48,22 @@ export class InMemoryLedgerRepository implements LedgerRepository {
   async getByEntryId(entryId: string): Promise<LedgerEntry | null> {
     const entry = this.entriesStore.find((row) => row.entryId === entryId);
     return entry ? { ...entry } : null;
+  }
+
+  async listFeed(query: LedgerFeedQuery): Promise<LedgerPage> {
+    assertFeedCursor(query.cursor);
+    const { lower, upper } = feedWindow(query);
+    const kinds = query.kinds && query.kinds.length > 0 ? new Set(query.kinds) : null;
+    const matching = this.entriesStore
+      .filter((entry) => entry.sortKey >= lower && entry.sortKey < upper)
+      .filter((entry) => !kinds || kinds.has(entry.kind))
+      .filter((entry) => !query.playerId || entry.playerId === query.playerId)
+      .sort((a, b) => b.sortKey.localeCompare(a.sortKey));
+    const items = matching.slice(0, clampLedgerPageSize(query.limit));
+    const last = items[items.length - 1];
+    return {
+      items: items.map((entry) => ({ ...entry })),
+      ...(matching.length > items.length && last && { nextCursor: last.sortKey }),
+    };
   }
 }

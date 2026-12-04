@@ -300,6 +300,7 @@ export const ADMIN_TABS = [
   'transfers',
   // ECO-12
   'contracts',
+  'finances',
   'tag-teams',
   'factions',
   'seasons',
@@ -379,6 +380,7 @@ export const ADMIN_GROUPS: AdminGroup[] = [
       { tab: 'transfers', labelKey: 'admin.panel.tabs.transfers', icon: ArrowLeftRight, minRole: 'Moderator', feature: 'transfers' },
       // ECO-12
       { tab: 'contracts', labelKey: 'admin.panel.tabs.contracts', icon: FileSignature, minRole: 'Moderator', feature: 'economy' },
+      { tab: 'finances', labelKey: 'admin.panel.tabs.finances', icon: Wallet, minRole: 'Moderator', feature: 'economy' },
       { tab: 'tag-teams', labelKey: 'admin.panel.tabs.tagTeams', icon: Users, minRole: 'Moderator' },
       { tab: 'factions', labelKey: 'admin.panel.tabs.factions', icon: UsersRound, minRole: 'Moderator' },
     ],

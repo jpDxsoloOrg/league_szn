@@ -53,6 +53,19 @@ Die Seite **Free Agents** ist öffentlich, und du kannst auch direkt von dort ei
 
 Admins und Moderatoren können Strafen verhängen und No-Shows markieren. Eine Strafe kann einen Spieler in die Schulden treiben. Er bekommt dann eine Benachrichtigung, und der Shop bleibt für ihn gesperrt, bis sein Guthaben wieder bei null oder darüber liegt.
 
+## Boni
+
+Nutze den Button **Bonus** in der Zeile des Spielers unter [Spieler verwalten](admin-manage-players) oder auf der Seite **Finanzen**. Gib einen Betrag und einen Grund ein. Der Spieler bekommt eine Benachrichtigung mit dem Grund, und die Zahlung erscheint in seinem Geldbörsen-Verlauf. **Bisherige Boni** listet sie auf, und **Zurücknehmen** macht einen rückgängig. Das Zurücknehmen kann einen Spieler in die Schulden treiben.
+
+Admins und Moderatoren können Boni zahlen.
+
+## Finanzen
+
+Auf der Seite **Finanzen** (bei den Admin-Seiten der Wirtschaft) sieht das Team das Geld. Spieler sehen sie nie.
+
+- **Kontostände**: der Kontostand jedes Spielers, der höchste zuerst, dazu die Summe bei allen Spielern und wie viele im Minus sind. Deaktivierte Spieler sind ausgeblendet, außer du setzt das Häkchen bei **Deaktivierte Spieler zeigen**. Jede Zeile hat **Verlauf**, **Bonus** und **Strafen**.
+- **Zahlungen**: jede Gage, jeder Bonus, jede Strafe, jeder Kauf und jede Korrektur der Liga, die neuesten zuerst. Filtere nach Art (**Einnahmen** umfasst Gage, Siegprämien, Gehalt und Boni), nach Spieler und nach Datum. Die Zeile über der Tabelle zählt zusammen, was angezeigt wird: wie viel eingezahlt und abgezogen wurde.
+
 ## Warteschlange für GM-Eingriffe
 
 Spieler können im Voraus für einen **GM-Eingriff** zahlen und sich alles Mögliche wünschen. Ihre Anfragen warten unter **Admin → GM-Eingriffe**. Standardmäßig siehst du die **offenen** Anfragen. Stell den Filter um, um den Rest zu sehen.

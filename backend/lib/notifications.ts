@@ -39,6 +39,8 @@ export type NotificationType =
   | 'fine_issued'
   | 'fine_rescinded'
   | 'balance_negative'
+  | 'bonus_issued'
+  | 'bonus_rescinded'
 
   // INJ-08: a GM healed, extended or put on an injury, or adjusted stamina
   | 'injury_healed'

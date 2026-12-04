@@ -152,6 +152,8 @@ export const LEDGER_ENTRY_KINDS = [
   'refund',
   'gmAdjust',
   'reversal',
+  'bonus',
+  'bonusRescinded',
 ] as const;
 export type LedgerEntryKind = typeof LEDGER_ENTRY_KINDS[number];
 

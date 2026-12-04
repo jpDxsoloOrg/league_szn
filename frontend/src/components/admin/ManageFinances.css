@@ -1,0 +1,74 @@
+/* Staff finances page. Layout comes from adminRoster.css and adminContent.css. */
+.finances__section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.finances__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.finances__stat {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.finances__stat dt {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.finances__stat dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.finances__amount {
+  font-weight: 600;
+}
+
+.finances__amount--in {
+  color: var(--color-win);
+}
+
+.finances__amount--out {
+  color: var(--color-loss);
+}
+
+.finances__note {
+  color: var(--color-text-secondary);
+}
+
+.finances__date {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.finances__date .ar-input {
+  width: auto;
+}
+
+.finances__totals {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+.finances__more {
+  display: flex;
+  justify-content: center;
+}

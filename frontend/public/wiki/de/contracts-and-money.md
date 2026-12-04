@@ -44,6 +44,10 @@ Löscht ein GM ein abgeschlossenes Match, werden Gage und Bonus dafür zurückge
 
 Kein Vertrag? Dann bist du **Free Agent**. Du bekommst keine Match-Gage und kein Gehalt, verdienst aber bei jedem Sieg den **Free-Agent-Siegbonus** der Liga. Free Agents stehen auf der Seite **Free Agents**, und genau dort schauen die GMs nach, wenn sie jemanden verpflichten wollen. Also: weiter gewinnen.
 
+## Boni
+
+Ein GM kann dir einen einmaligen **Bonus** zahlen, zum Beispiel für das Match des Abends. Du bekommst eine Benachrichtigung mit dem Grund, und die Zahlung erscheint in deinem Geldbörsen-Verlauf. Wurde ein Bonus versehentlich gezahlt, kann der GM ihn zurücknehmen.
+
 ## Strafen und No-Shows
 
 GMs können dich bestrafen, wenn du gegen die Regeln verstößt, zum Beispiel mit billigem Move-Spam oder Pause-Missbrauch. Eine Strafe kommt immer mit einer Begründung, und du siehst sie in deiner Geldbörse.
