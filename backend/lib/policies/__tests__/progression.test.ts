@@ -170,6 +170,34 @@ describe('computeMetric', () => {
   });
 });
 
+describe('computeMetric with simulated matches', () => {
+  const sim = { isSimulated: true };
+  const sample = inputs({
+    asOf: D4,
+    matches: [
+      match('win', D1),
+      match('loss', D2),
+      match('win', D3, { ...sim, ratingAverage: 5, ratingsCount: 3, matchOfTheNight: true }),
+      match('loss', D4, sim),
+    ],
+  });
+
+  it('leaves simulated matches out of every promotion and relegation metric', () => {
+    expect(computeMetric('matchesCompeted', sample)).toBe(2);
+    expect(computeMetric('wins', sample)).toBe(1);
+    expect(computeMetric('losses', sample)).toBe(1);
+    expect(computeMetric('winPct', sample)).toBe(50);
+    expect(computeMetric('currentLossStreak', sample)).toBe(1);
+    expect(computeMetric('currentWinStreak', sample)).toBe(0);
+    expect(computeMetric('matchOfTheNight', sample)).toBe(0);
+    expect(computeMetric('avgStarRating', sample, { minRatedMatches: 1 })).toBeNull();
+  });
+
+  it('still counts a simulated match as activity for daysSinceLastMatch', () => {
+    expect(computeMetric('daysSinceLastMatch', sample)).toBe(0);
+  });
+});
+
 describe('applyWindow', () => {
   const data = inputs({
     matches: [

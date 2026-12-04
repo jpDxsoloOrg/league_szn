@@ -7,7 +7,7 @@ vi.mock('../../../lib/authenticate', async (importOriginal) => {
   return { ...actual, authenticate: presetCallerAuthenticate(actual.authenticate) };
 });
 import type { Repositories } from '../../../lib/repositories/registry';
-import type { ProgressionTrack } from '../../../lib/repositories';
+import type { Match, Player, ProgressionTrack } from '../../../lib/repositories';
 
 const { state, mockCreateNotification, mockInvokeAsync } = vi.hoisted(() => ({
   state: { repos: undefined as unknown as Repositories },
@@ -25,6 +25,7 @@ import { buildInMemoryRepositories } from '../../../lib/repositories/inMemory';
 import { handler } from '../handler';
 import {
   rankBySeasonRecord,
+  rankDivisionsByLeaguePoints,
   recommendMovement,
   snapshotSeasonReviews,
   SEASON_REVIEW_PROMOTE_TOP_N,
@@ -216,6 +217,30 @@ describe('rankBySeasonRecord', () => {
       { seasonId: 's', playerId: 'd', wins: 0, losses: 0, draws: 0, updatedAt: at },
     ]);
     expect(Object.fromEntries(ranks)).toEqual({ a: 1, b: 1, c: 3 });
+  });
+});
+
+describe('rankDivisionsByLeaguePoints', () => {
+  it('leaves simulated matches out of the promotion table', () => {
+    const at = '2026-01-01T00:00:00.000Z';
+    const player = (playerId: string) => ({ playerId, name: playerId, divisionId: 'div', currentWrestler: playerId, wins: 0, losses: 0, draws: 0, createdAt: at, updatedAt: at }) as Player;
+    const result = (matchId: string, winner: string, loser: string, extra: Partial<Match> = {}) => ({
+      matchId, date: at, completedAt: at, participants: [winner, loser], winners: [winner], losers: [loser],
+      status: 'completed', createdAt: at, updatedAt: at, ...extra,
+    }) as Match;
+    const players = [player('a'), player('b'), player('c')];
+    const ranks = rankDivisionsByLeaguePoints(
+      [
+        result('m1', 'a', 'c'),
+        result('m2', 'b', 'c', { resultSource: 'simulation' }),
+        result('m3', 'b', 'a', { resultSource: 'simulation' }),
+      ],
+      players,
+      players,
+      () => false,
+    );
+    // b's two wins were both simulated, so b has no credited match and no rank.
+    expect(Object.fromEntries(ranks)).toEqual({ a: 1, c: 2 });
   });
 });
 

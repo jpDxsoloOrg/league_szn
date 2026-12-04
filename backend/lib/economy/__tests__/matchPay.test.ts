@@ -117,6 +117,17 @@ describe('planPlayerPay', () => {
     expect(plan.contractCount).toEqual({ contractId: 'c1', expectedMatchesPlayed: 0, matchesPlayed: 1, completed: false });
   });
 
+  it('pays a simulated match but does not count it against the contract', () => {
+    const plan = planPlayerPay({
+      matchId: 'm', playerId: 'p', isWinner: true, isDraw: false,
+      contract: { ...contract, perMatchPay: 100, winBonus: 40 },
+      settings: { freeAgentWinBonus: 50 },
+      countsAgainstContract: false,
+    });
+    expect(plan.postings.map((posting) => [posting.kind, posting.amount])).toEqual([['perMatchPay', 100], ['winBonus', 40]]);
+    expect(plan.contractCount).toBeUndefined();
+  });
+
   it('gives no bonus on a draw', () => {
     const plan = planPlayerPay({
       matchId: 'm', playerId: 'p', isWinner: true, isDraw: true, settings: { freeAgentWinBonus: 50 },
@@ -278,6 +289,22 @@ describe('settleMatchPay', () => {
     expect(await balanceOf(player)).toBe(3 * 60 + FREE_AGENT_BONUS);
   });
 
+  it('pays a simulated match without using up a contract match', async () => {
+    const winner = await makePlayer('rock');
+    const loser = await makePlayer('austin');
+    const tryout = await signContract(winner, { type: 'tryout', matchesTotal: 1, perMatchPay: 100, winBonus: 40 });
+    const matchId = await completedMatch([winner], [loser], { resultSource: 'simulation' });
+
+    const outcome = await settleMatchPay(matchId);
+
+    expect(await balanceOf(winner)).toBe(140);
+    const stored = await repos.contracts.findById(tryout.contractId);
+    expect(stored).toMatchObject({ status: 'active', matchesPlayed: 0 });
+    expect(outcome.completedContractIds).toEqual([]);
+    expect((await repos.roster.players.findById(winner))?.activeContractId).toBe(tryout.contractId);
+    expect((await repos.competition.matches.findById(matchId))?.paySettlement?.players[winner]).toEqual({});
+  });
+
   it('leaves a season contract running', async () => {
     const player = await makePlayer('rock');
     const opponent = await makePlayer('austin');
@@ -322,6 +349,22 @@ describe('reverseMatchPay', () => {
     // The free-agent loser was paid nothing, so there is nothing to reverse.
     expect(await entriesOf(loser)).toEqual([]);
     expect((await repos.contracts.findById(contract.contractId))?.matchesPlayed).toBe(0);
+  });
+
+  it('reverses the pay of a simulated match without touching the contract count', async () => {
+    const winner = await makePlayer('rock');
+    const loser = await makePlayer('austin');
+    const contract = await signContract(winner, { perMatchPay: 100, winBonus: 40 });
+    const counted = await completedMatch([winner], [loser]);
+    await settleMatchPay(counted);
+    const simulated = await completedMatch([winner], [loser], { resultSource: 'simulation' });
+    await settleMatchPay(simulated);
+    expect((await repos.contracts.findById(contract.contractId))?.matchesPlayed).toBe(1);
+
+    await reverseMatchPay(simulated);
+
+    expect(await balanceOf(winner)).toBe(140);
+    expect((await repos.contracts.findById(contract.contractId))?.matchesPlayed).toBe(1);
   });
 
   it('reopens a contract that the reverted match had completed', async () => {

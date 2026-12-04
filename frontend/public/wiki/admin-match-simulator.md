@@ -7,7 +7,7 @@ The match sim lets GMs settle a match without playing it. It reads both sides' [
 There are two ways to use the sim:
 
 - **Preview** shows the odds and a sample match, and records nothing. Run it as often as you like; every run draws again, so the winner can change.
-- **Simulate & record** settles a scheduled match for real. The result counts exactly like one you enter by hand: records, standings, season standings, titles and tournament brackets all update.
+- **Simulate & record** settles a scheduled match for real. The result counts exactly like one you enter by hand: records, standings, season standings, titles and tournament brackets all update. Four things work differently: a simulated win is worth 2 league points instead of 3 with no bonus points, it counts for three-quarters of a played win in the contender rankings, the match is paid but doesn't count toward anyone's contract, and it doesn't count toward promotion, relegation or call-up goals.
 
 ### The Match Simulator page
 

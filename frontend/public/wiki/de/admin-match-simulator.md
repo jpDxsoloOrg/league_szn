@@ -7,7 +7,7 @@ Mit der Match-Simulation können GMs ein Match entscheiden, ohne es zu spielen. 
 Es gibt zwei Wege, die Simulation zu nutzen:
 
 - **Vorschau** zeigt die Chancen und ein Beispiel-Match und speichert nichts. Starte sie so oft du willst. Jeder Lauf lost neu, der Sieger kann also wechseln.
-- **Simulieren & eintragen** entscheidet ein angesetztes Match wirklich. Das Ergebnis zählt genau wie eines, das du von Hand einträgst: Bilanzen, Tabellen, Saisontabellen, Titel und Turnierbäume werden aktualisiert.
+- **Simulieren & eintragen** entscheidet ein angesetztes Match wirklich. Das Ergebnis zählt genau wie eines, das du von Hand einträgst: Bilanzen, Tabellen, Saisontabellen, Titel und Turnierbäume werden aktualisiert. Vier Dinge sind anders: Ein simulierter Sieg bringt 2 Ligapunkte statt 3 und keine Bonuspunkte, er zählt in den Herausforderer-Ranglisten drei Viertel eines gespielten Siegs, das Match wird bezahlt, zählt aber für niemandes Vertrag, und es zählt nicht für Aufstiegs-, Abstiegs- oder Call-up-Ziele.
 
 ### Die Seite Match-Simulator
 

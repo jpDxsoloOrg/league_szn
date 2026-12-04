@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   POINTS_WIN,
+  POINTS_SIM_WIN,
   POINTS_DRAW,
   POINTS_LOSS,
   QUALITY_WIN_BONUS,
@@ -242,6 +243,47 @@ describe('computeLeagueTable: streaks', () => {
       win(4, ['a'], ['e']),
     ]);
     expect(rowOf(rows, 'a').streakBonuses).toBe(0);
+  });
+});
+
+describe('computeLeagueTable: simulated results', () => {
+  const sim = { resultSource: 'simulation' as const };
+
+  it('gives a simulated win 2 points and still counts it as a win', () => {
+    const rows = computeLeagueTable([win(1, ['a'], ['b'], sim)]);
+    expect(POINTS_SIM_WIN).toBe(2);
+    expect(rowOf(rows, 'a')).toMatchObject({ points: 2, basePoints: 2, wins: 1, matchesPlayed: 1 });
+    expect(rowOf(rows, 'b')).toMatchObject({ points: 0, losses: 1 });
+    expect(rowOf(rows, 'a').headToHead).toEqual([{ matchId: expect.any(String), points: 2, opponentIds: ['b'] }]);
+  });
+
+  it('gives no quality win for a simulated win over a leader or a champion', () => {
+    const rows = computeLeagueTable(
+      [win(1, ['b'], ['c']), win(2, ['a'], ['b'], sim)],
+      { isChampionAt: (playerId) => playerId === 'b' },
+    );
+    expect(rowOf(rows, 'a')).toMatchObject({ points: 2, qualityWins: 0 });
+  });
+
+  it('gives a played win its quality bonus as usual', () => {
+    const rows = computeLeagueTable([win(1, ['b'], ['c']), win(2, ['a'], ['b'])]);
+    expect(rowOf(rows, 'a')).toMatchObject({ points: 4, qualityWins: 1 });
+  });
+
+  it('gives no streak bonus for a simulated win, and does not break the run either', () => {
+    const rows = computeLeagueTable([
+      win(1, ['a'], ['b']),
+      win(2, ['a'], ['c']),
+      win(3, ['a'], ['d'], sim),
+      win(4, ['a'], ['e']),
+    ]);
+    // Played wins 1, 2 and 4 make the third win of the run; the sim win sits outside it.
+    expect(rowOf(rows, 'a')).toMatchObject({ wins: 4, streakBonuses: 1, points: 3 + 3 + 2 + 3 + STREAK_BONUS });
+  });
+
+  it('scores a simulated draw and loss the same as played ones', () => {
+    const rows = computeLeagueTable([draw(1, ['a', 'b'], sim), win(2, ['c'], ['a'], sim)]);
+    expect(rowOf(rows, 'a')).toMatchObject({ points: POINTS_DRAW + POINTS_LOSS, draws: 1, losses: 1 });
   });
 });
 

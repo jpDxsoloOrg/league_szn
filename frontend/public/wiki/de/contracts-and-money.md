@@ -36,7 +36,7 @@ Jeder Vertrag beginnt mit einem Angebot von einem GM. Du bekommst eine Benachric
 - **Siegbonus**: zusätzlich zur Match-Gage, wenn du gewinnst. Ein Unentschieden ist kein Sieg.
 - **Wochengehalt**: wird jeden Sonntag (Ligazeit) an alle mit einem aktiven Vertrag mit Gehalt gezahlt. Unterschreibst du an einem Sonntag, gibt es das erste Gehalt am Sonntag darauf.
 
-Jedes Match, das du bestreitest, zählt für deinen Vertrag. Hast du alle Matches eines Probevertrags oder Match-Vertrags gespielt, endet er und du bist wieder Free Agent. Ein **Saisonvertrag endet mit der Saison**: Wenn die GMs die Saison beenden, bekommst du eine Benachrichtigung und bist Free Agent.
+Jedes Match, das du bestreitest, zählt für deinen Vertrag. Ein **simuliertes Match** zählt nicht: Du bekommst trotzdem deine Gage und deinen Siegbonus, und es kostet trotzdem Ausdauer, aber es verbraucht keines der Matches deines Vertrags. Hast du alle Matches eines Probevertrags oder Match-Vertrags gespielt, endet er und du bist wieder Free Agent. Ein **Saisonvertrag endet mit der Saison**: Wenn die GMs die Saison beenden, bekommst du eine Benachrichtigung und bist Free Agent.
 
 Löscht ein GM ein abgeschlossenes Match, werden Gage und Bonus dafür zurückgebucht, und das Match zählt nicht mehr für deinen Vertrag.
 
