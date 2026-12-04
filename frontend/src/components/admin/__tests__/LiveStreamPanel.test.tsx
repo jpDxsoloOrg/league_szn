@@ -93,7 +93,21 @@ describe('LiveStreamPanel', () => {
     await user.type(channel, 'NewChannel');
     await user.click(screen.getByRole('button', { name: 'liveStream.admin.save' }));
 
-    await waitFor(() => expect(mockLiveStreamApi.update).toHaveBeenCalledWith({ channel: 'NewChannel', title: 'Night 1' }));
+    await waitFor(() => expect(mockLiveStreamApi.update).toHaveBeenCalledWith({ channel: 'newchannel', title: 'Night 1' }));
     expect(await screen.findByText('liveStream.admin.saved')).toBeInTheDocument();
+  });
+
+  it('saves just the login when a channel link is pasted', async () => {
+    const user = userEvent.setup();
+    mockLiveStreamApi.update.mockResolvedValue({ ...offline, channel: 'royszn__' });
+    render(<LiveStreamPanel />);
+    const channel = await screen.findByDisplayValue('leagueszn');
+
+    await user.clear(channel);
+    await user.type(channel, 'twitch.tv/royszn__');
+    await user.click(screen.getByRole('button', { name: 'liveStream.admin.save' }));
+
+    await waitFor(() => expect(mockLiveStreamApi.update).toHaveBeenCalledWith({ channel: 'royszn__', title: 'Night 1' }));
+    expect(screen.queryByText('liveStream.admin.invalidChannel')).not.toBeInTheDocument();
   });
 });

@@ -173,6 +173,24 @@ describe('PUT /admin/live-stream', () => {
     expect(res.body.updatedAt).toBe(T0.toISOString());
   });
 
+  it.each([
+    'twitch.tv/royszn__',
+    'https://www.twitch.tv/RoySzn__',
+    'http://m.twitch.tv/royszn__/?ref=home',
+    '@royszn__',
+  ])('stores the login from %j', async (channel) => {
+    const res = await putStream({ channel });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toMatchObject({ channel: 'royszn__' });
+  });
+
+  it.each(['twitch.tv/', 'twitch.tv/abc', 'youtube.com/royszn__', 'twitch.tv/royszn__/videos'])(
+    'rejects link %j',
+    async (channel) => {
+      expect((await putStream({ channel })).statusCode).toBe(400);
+    },
+  );
+
   it.each(['abc', 'a'.repeat(26), 'has space', 'dash-name', 'émile1'])('rejects channel %j', async (channel) => {
     expect((await putStream({ channel })).statusCode).toBe(400);
   });

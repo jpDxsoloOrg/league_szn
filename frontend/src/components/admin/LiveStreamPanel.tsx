@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Radio, Save, Square } from 'lucide-react';
 import { LIVE_STREAM_MAX_HOURS, LIVE_STREAM_TITLE_MAX_LENGTH, liveStreamApi } from '../../services/api';
 import type { LiveStream, LiveStreamPatch } from '../../types';
-import { isTwitchChannel } from '../../utils/twitch';
+import { parseTwitchChannel } from '../../utils/twitch';
 import Badge from '../ui/Badge';
 import Button from '../ui/Button';
 import Card from '../ui/Card';
@@ -63,7 +63,7 @@ export default function LiveStreamPanel() {
 
   const validate = (goingLive: boolean): string | null => {
     const trimmed = channel.trim();
-    if (trimmed && !isTwitchChannel(trimmed)) return t('liveStream.admin.invalidChannel');
+    if (trimmed && !parseTwitchChannel(trimmed)) return t('liveStream.admin.invalidChannel');
     if (goingLive && !trimmed) return t('liveStream.admin.channelRequired');
     if (title.trim().length > LIVE_STREAM_TITLE_MAX_LENGTH) {
       return t('liveStream.admin.titleTooLong', { max: LIVE_STREAM_TITLE_MAX_LENGTH });
@@ -85,7 +85,10 @@ export default function LiveStreamPanel() {
     }
   };
 
-  const settingsPatch = (): LiveStreamPatch => ({ channel: channel.trim(), title: title.trim() });
+  const settingsPatch = (): LiveStreamPatch => ({
+    channel: parseTwitchChannel(channel) ?? '',
+    title: title.trim(),
+  });
 
   const handleSave = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
