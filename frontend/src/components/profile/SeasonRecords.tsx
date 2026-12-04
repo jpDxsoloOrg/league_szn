@@ -25,6 +25,14 @@ export default function SeasonRecords({ seasons }: { seasons: SeasonRecord[] }) 
                 <span className={`profile-row__figure ${tone ? `profile-win--${tone}` : ''}`.trim()}>
                   {getWinPercentage(season)}
                 </span>
+                {season.breakdown && formatRecord(season) !== '0-0-0' && (
+                  <span className="profile-row__meta profile-row__split">
+                    {t('publicProfile.recordSplit.seasonLine', {
+                      standard: formatRecord(season.breakdown.standard),
+                      simulated: formatRecord(season.breakdown.simulated),
+                    })}
+                  </span>
+                )}
               </li>
             );
           })}

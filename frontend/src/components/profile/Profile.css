@@ -219,6 +219,35 @@
   color: var(--color-loss);
 }
 
+.profile-record-split {
+  margin-top: 0.75rem;
+}
+
+.profile-record-split__title {
+  margin: 0;
+  padding: 0.75rem 1rem 0.25rem;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.profile-record-split__hint {
+  margin: 0;
+  padding: 0.5rem 1rem 0.75rem;
+  border-top: 1px solid var(--color-hairline);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.profile-row__split {
+  flex-basis: 100%;
+}
+
+.profile-row--total .profile-row__figure {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
 /* Rows */
 .profile-rows {
   margin: 0;

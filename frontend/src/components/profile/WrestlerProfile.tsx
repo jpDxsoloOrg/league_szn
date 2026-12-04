@@ -30,12 +30,13 @@ import ProfileHero from './ProfileHero';
 import ProfileRequests from './ProfileRequests';
 import RecordSummary from './RecordSummary';
 import SeasonRecords from './SeasonRecords';
-import type { SeasonRecord } from './profileRecord';
+import type { RecordBreakdown, SeasonRecord } from './profileRecord';
 import '../MeForms.css';
 import './Profile.css';
 
 interface PlayerProfile extends Player {
   seasonRecords?: SeasonRecord[];
+  recordBreakdown?: RecordBreakdown;
 }
 
 type ProfileTab = 'overview' | 'requests' | 'stats';
@@ -132,7 +133,7 @@ export default function WrestlerProfile() {
     const becameVisible =
       Boolean(player) && isNeedsWrestler(player?.currentWrestler) && !isNeedsWrestler(updated.currentWrestler);
     // The save response has no season records, so keep the ones already loaded.
-    setPlayer((prev) => ({ ...updated, seasonRecords: prev?.seasonRecords }));
+    setPlayer((prev) => ({ ...updated, seasonRecords: prev?.seasonRecords, recordBreakdown: prev?.recordBreakdown }));
     setOverall(savedOverall);
     setEditing(false);
     setSuccess(becameVisible ? t('me.setup.nowVisible') : t('me.profile.updated'));
@@ -219,7 +220,7 @@ export default function WrestlerProfile() {
           />
 
           <div hidden={tab !== 'overview'}>
-            <RecordSummary record={player} />
+            <RecordSummary record={player} breakdown={player.recordBreakdown} />
             {/* INJ-12: own stamina meter and injury history. */}
             {player.playerId && <StaminaSection playerId={player.playerId} canView />}
             {player.playerId && <InjuryHistory playerId={player.playerId} />}

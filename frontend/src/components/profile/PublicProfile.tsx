@@ -42,12 +42,13 @@ import ProfileRivalries from './ProfileRivalries';
 import RecentMatches from './RecentMatches';
 import RecordSummary from './RecordSummary';
 import SeasonRecords from './SeasonRecords';
-import type { SeasonRecord } from './profileRecord';
+import type { RecordBreakdown, SeasonRecord } from './profileRecord';
 import '../MeForms.css';
 import './Profile.css';
 
 interface PlayerProfile extends Player {
   seasonRecords?: SeasonRecord[];
+  recordBreakdown?: RecordBreakdown;
 }
 
 /**
@@ -253,6 +254,7 @@ export default function PublicProfile() {
       <DivisionWatchBanners playerId={player.playerId} viewer={viewer} />
       <RecordSummary
         record={player}
+        breakdown={player.recordBreakdown}
         titlesHeld={titles.length}
         points={standing?.points}
         rank={rankLabel(standing, divisionName, t)}

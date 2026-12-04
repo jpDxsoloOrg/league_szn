@@ -216,6 +216,14 @@
     "title": "Player Profile",
     "loading": "Loading Profile",
     "loadError": "Failed to load profile",
+    "recordSplit": {
+      "title": "Standard vs Simulated",
+      "standard": "Standard",
+      "simulated": "Simulated",
+      "combined": "Combined",
+      "seasonLine": "Standard {{standard}} · Simulated {{simulated}}",
+      "hint": "Standard results were played and reported. Simulated results were settled by the match sim. Combined is the record the standings use."
+    },
     "allTimeRecord": "All-Time Record",
     "seasonRecords": "Season Records",
     "record": "Record",

@@ -1,5 +1,6 @@
 import { APIGatewayProxyHandler } from 'aws-lambda';
 import { getRepositories } from '../../lib/repositories';
+import { buildRecordBreakdown, buildSeasonBreakdown } from '../../lib/recordBreakdown';
 import { success, badRequest, notFound, serverError } from '../../lib/response';
 import { isPlayerVisible } from '../../lib/needsWrestler';
 import { canViewHiddenPlayer, getVerifiedCaller } from '../../lib/optionalCaller';
@@ -12,7 +13,7 @@ export const handler: APIGatewayProxyHandler = async (event) => {
       return badRequest('Player ID is required');
     }
 
-    const { roster: { players }, season: { seasons, standings: seasonStandings } } = getRepositories();
+    const { roster: { players }, season: { seasons, standings: seasonStandings }, competition: { matches } } = getRepositories();
 
     // Get the player
     const player = await players.findById(playerId);
@@ -26,11 +27,11 @@ export const handler: APIGatewayProxyHandler = async (event) => {
       return notFound('Player not found');
     }
 
-    // Fetch all seasons
-    const allSeasons = await seasons.list();
-
-    // Fetch season standings for this player via repository
-    const playerStandings = await seasonStandings.listByPlayer(playerId);
+    const [allSeasons, playerStandings, completedMatches] = await Promise.all([
+      seasons.list(),
+      seasonStandings.listByPlayer(playerId),
+      matches.listByStatus('completed'),
+    ]);
 
     // Build a map of standings by seasonId
     const standingsMap = new Map(
@@ -47,12 +48,14 @@ export const handler: APIGatewayProxyHandler = async (event) => {
         wins: standing ? (standing.wins || 0) : 0,
         losses: standing ? (standing.losses || 0) : 0,
         draws: standing ? (standing.draws || 0) : 0,
+        breakdown: buildSeasonBreakdown(playerId, season.seasonId as string, standing, completedMatches),
       };
     });
 
     return success({
       ...toPublicPlayer(player, await getVerifiedCaller(event)),
       seasonRecords,
+      recordBreakdown: buildRecordBreakdown(player, completedMatches),
     });
   } catch (err) {
     console.error('Error fetching player:', err);

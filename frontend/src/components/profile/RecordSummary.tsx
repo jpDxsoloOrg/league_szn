@@ -3,7 +3,7 @@ import Card from '../ui/Card';
 import FormDots from '../ui/FormDots';
 import type { FormResult } from '../ui/FormDots';
 import { formatRecord, getWinPercentage, getWinTone } from './profileRecord';
-import type { WinLossRecord } from './profileRecord';
+import type { RecordBreakdown, WinLossRecord } from './profileRecord';
 
 interface RecordSummaryProps {
   record: WinLossRecord;
@@ -15,10 +15,14 @@ interface RecordSummaryProps {
   points?: number;
   /** Ready-made rank text, e.g. "#2 in Raw". */
   rank?: string;
+  /** Standard, simulated and combined records; the split is left out without it. */
+  breakdown?: RecordBreakdown;
 }
 
+const BREAKDOWN_ROWS = ['standard', 'simulated', 'combined'] as const;
+
 /** All-time record as one row of figures. */
-export default function RecordSummary({ record, recentForm, streak, titlesHeld, points, rank }: RecordSummaryProps) {
+export default function RecordSummary({ record, recentForm, streak, titlesHeld, points, rank, breakdown }: RecordSummaryProps) {
   const { t } = useTranslation();
   const tone = getWinTone(record);
 
@@ -67,6 +71,27 @@ export default function RecordSummary({ record, recentForm, streak, titlesHeld, 
           )}
         </dl>
       </Card>
+      {breakdown && (
+        <Card padding="none" className="profile-record-split">
+          <h3 className="profile-record-split__title">{t('publicProfile.recordSplit.title')}</h3>
+          <ul className="profile-rows">
+            {BREAKDOWN_ROWS.map((kind) => {
+              const rowRecord = breakdown[kind];
+              const rowTone = getWinTone(rowRecord);
+              return (
+                <li key={kind} className={`profile-row${kind === 'combined' ? ' profile-row--total' : ''}`}>
+                  <span className="profile-row__main">{t(`publicProfile.recordSplit.${kind}`)}</span>
+                  <span className="profile-row__figure">{formatRecord(rowRecord)}</span>
+                  <span className={`profile-row__figure ${rowTone ? `profile-win--${rowTone}` : ''}`.trim()}>
+                    {getWinPercentage(rowRecord)}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="profile-record-split__hint">{t('publicProfile.recordSplit.hint')}</p>
+        </Card>
+      )}
     </section>
   );
 }
