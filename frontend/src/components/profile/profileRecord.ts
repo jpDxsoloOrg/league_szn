@@ -4,10 +4,22 @@ export interface WinLossRecord {
   draws: number;
 }
 
+/**
+ * The all-time record split by how results were settled, from the player
+ * endpoints. `combined` is the stored record the standings use.
+ */
+export interface RecordBreakdown {
+  standard: WinLossRecord;
+  simulated: WinLossRecord;
+  combined: WinLossRecord;
+}
+
 export interface SeasonRecord extends WinLossRecord {
   seasonId: string;
   seasonName: string;
   seasonStatus: string;
+  /** Standard and simulated split of this season's record. */
+  breakdown?: RecordBreakdown;
 }
 
 export function formatRecord({ wins, losses, draws }: WinLossRecord): string {

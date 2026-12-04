@@ -2650,7 +2650,7 @@ paths:
       summary: Get my profile
       security: [{ BearerAuth: [] }]
       responses:
-        '200': { description: Current user player profile }
+        '200': { description: 'Player profile with \`seasonRecords\` and \`recordBreakdown\`. \`recordBreakdown\`, and \`breakdown\` on each season record, split the record into \`standard\` (hand-entered results), \`simulated\` (results settled by the official match sim) and \`combined\` (the stored total the standings use), each \`{ wins, losses, draws }\`' }
         '401': { description: 'Unauthorized', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
     put:
       tags: [Profile]
@@ -2695,6 +2695,18 @@ paths:
         '403': { description: 'Forbidden', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
 
   /players/{playerId}:
+    get:
+      tags: [Players]
+      summary: Get player
+      description: Public. Hidden players read as 404 except to themselves and staff.
+      parameters:
+        - name: playerId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: 'Player profile with \`seasonRecords\` and \`recordBreakdown\`. \`recordBreakdown\`, and \`breakdown\` on each season record, split the record into \`standard\` (hand-entered results), \`simulated\` (results settled by the official match sim) and \`combined\` (the stored total the standings use), each \`{ wins, losses, draws }\`' }
+        '404': { description: 'Not found', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
     put:
       tags: [Players]
       summary: Update player

@@ -1,5 +1,6 @@
 import { APIGatewayProxyHandler } from 'aws-lambda';
 import { getRepositories } from '../../lib/repositories';
+import { buildRecordBreakdown, buildSeasonBreakdown } from '../../lib/recordBreakdown';
 import { success, notFound, serverError } from '../../lib/response';
 import { getAuthContext, requireRole } from '../../lib/auth';
 import { toOwnPlayer } from '../../lib/publicPlayer';
@@ -11,7 +12,7 @@ export const handler: APIGatewayProxyHandler = async (event) => {
   try {
     const { sub } = getAuthContext(event);
 
-    const { roster: { players }, season: { seasons, standings: seasonStandings } } = getRepositories();
+    const { roster: { players }, season: { seasons, standings: seasonStandings }, competition: { matches } } = getRepositories();
 
     const player = await players.findByUserId(sub);
 
@@ -21,11 +22,11 @@ export const handler: APIGatewayProxyHandler = async (event) => {
 
     const playerId = player.playerId;
 
-    // Fetch all seasons
-    const allSeasons = await seasons.list();
-
-    // Fetch season standings for this player via repository
-    const playerStandings = await seasonStandings.listByPlayer(playerId);
+    const [allSeasons, playerStandings, completedMatches] = await Promise.all([
+      seasons.list(),
+      seasonStandings.listByPlayer(playerId),
+      matches.listByStatus('completed'),
+    ]);
 
     // Build a map of standings by seasonId
     const standingsMap = new Map(
@@ -42,12 +43,14 @@ export const handler: APIGatewayProxyHandler = async (event) => {
         wins: standing ? (standing.wins || 0) : 0,
         losses: standing ? (standing.losses || 0) : 0,
         draws: standing ? (standing.draws || 0) : 0,
+        breakdown: buildSeasonBreakdown(playerId, season.seasonId as string, standing, completedMatches),
       };
     });
 
     return success({
       ...toOwnPlayer(player),
       seasonRecords,
+      recordBreakdown: buildRecordBreakdown(player, completedMatches),
     });
   } catch (err) {
     console.error('Error fetching player profile:', err);

@@ -216,6 +216,14 @@
     "title": "Spielerprofil",
     "loading": "Profil wird geladen",
     "loadError": "Profil konnte nicht geladen werden",
+    "recordSplit": {
+      "title": "Standard vs. Simuliert",
+      "standard": "Standard",
+      "simulated": "Simuliert",
+      "combined": "Gesamt",
+      "seasonLine": "Standard {{standard}} · Simuliert {{simulated}}",
+      "hint": "Standard-Ergebnisse wurden gespielt und gemeldet. Simulierte Ergebnisse hat die Match-Simulation entschieden. Gesamt ist die Bilanz, die die Tabelle verwendet."
+    },
     "allTimeRecord": "Gesamt-Bilanz",
     "seasonRecords": "Saison-Bilanzen",
     "record": "Bilanz",
