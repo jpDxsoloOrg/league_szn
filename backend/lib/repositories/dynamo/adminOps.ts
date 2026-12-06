@@ -81,16 +81,22 @@ const ALL_TABLES: TableConfig[] = Object.entries(TABLE_DEFINITIONS).map(
 async function deleteAllItemsFromTable(
   table: TableConfig,
 ): Promise<{ deleted: number; errors: number }> {
-  const projectionParts = [table.partitionKey];
+  const keyAttributes = [table.partitionKey];
   if (table.sortKey) {
-    projectionParts.push(table.sortKey);
+    keyAttributes.push(table.sortKey);
   }
+  // Alias every key attribute so reserved words (e.g. `date`) are accepted.
+  const expressionAttributeNames: Record<string, string> = {};
+  keyAttributes.forEach((attr, i) => {
+    expressionAttributeNames[`#k${i}`] = attr;
+  });
 
   let items: Record<string, unknown>[] = [];
   try {
     items = await dynamoDb.scanAll({
       TableName: table.tableName,
-      ProjectionExpression: projectionParts.join(', '),
+      ProjectionExpression: Object.keys(expressionAttributeNames).join(', '),
+      ExpressionAttributeNames: expressionAttributeNames,
     });
   } catch (err) {
     // A missing / undeployed table or an IAM-deny here would otherwise
