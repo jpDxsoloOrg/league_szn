@@ -3,7 +3,9 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { injuriesApi } from '../../services/api/injuries.api';
 import { playersApi } from '../../services/api';
-import type { InjuryBoardEntry, PlayerWithCondition } from '../../types/injuryReport';
+import { useAuth } from '../../contexts/AuthContext';
+import type { InjuryBoardEntry, InjuryRecoveryResult, PlayerWithCondition } from '../../types/injuryReport';
+import type { InjurySeverityKey } from '../../types/injury';
 import {
   formatReturnDate,
   injuredUntil,
@@ -26,6 +28,7 @@ import './InjuryReport.css';
 /** The API's stamina cap when the tunables can't be read. */
 const DEFAULT_MAX_STAMINA = 100;
 const MAX_INJURY_WEEKS = 52;
+const SEVERITIES: InjurySeverityKey[] = ['minor', 'moderate', 'major'];
 
 interface RosterRow {
   playerId: string;
@@ -39,7 +42,9 @@ interface RosterRow {
 type PendingAction =
   | { kind: 'heal'; entry: InjuryBoardEntry }
   | { kind: 'extend'; entry: InjuryBoardEntry }
-  | { kind: 'stamina'; row: RosterRow };
+  | { kind: 'stamina'; row: RosterRow }
+  | { kind: 'create' }
+  | { kind: 'recovery' };
 
 const boardName = (entry: InjuryBoardEntry, unknownLabel: string): string => {
   const player = entry.player;
@@ -54,6 +59,7 @@ const boardName = (entry: InjuryBoardEntry, unknownLabel: string): string => {
  */
 export default function InjuryReport() {
   const { t, i18n } = useTranslation();
+  const { isAdminOrModerator, isSuperAdmin } = useAuth();
   const [entries, setEntries] = useState<InjuryBoardEntry[]>([]);
   const [players, setPlayers] = useState<PlayerWithCondition[]>([]);
   const [maxStamina, setMaxStamina] = useState(DEFAULT_MAX_STAMINA);
@@ -67,6 +73,9 @@ export default function InjuryReport() {
   const [staminaDraft, setStaminaDraft] = useState('');
   const [noteDraft, setNoteDraft] = useState('');
   const [rosterPage, setRosterPage] = useState(0);
+  const [createPlayerId, setCreatePlayerId] = useState('');
+  const [createSeverity, setCreateSeverity] = useState<InjurySeverityKey>('minor');
+  const [createAttempted, setCreateAttempted] = useState(false);
 
   const unknownLabel = t('common.unknown', 'Unknown');
 
@@ -115,6 +124,12 @@ export default function InjuryReport() {
     setNoteDraft('');
     if (action.kind === 'extend') setWeeksDraft(String(action.entry.injury.weeks + 1));
     if (action.kind === 'stamina') setStaminaDraft(String(action.row.stamina ?? maxStamina));
+    if (action.kind === 'create') {
+      setCreatePlayerId('');
+      setCreateSeverity('minor');
+      setWeeksDraft('');
+      setCreateAttempted(false);
+    }
     setPending(action);
   };
 
@@ -163,6 +178,45 @@ export default function InjuryReport() {
         date: formatReturnDate(updated.returnsAt, i18n.language),
       });
     });
+  };
+
+  const handleCreate = (event: FormEvent) => {
+    event.preventDefault();
+    if (pending?.kind !== 'create') return;
+    setCreateAttempted(true);
+    if (!createPlayerId || !weeksValid) return;
+    const player = players.find((candidate) => candidate.playerId === createPlayerId);
+    const name = player
+      ? (isNeedsWrestler(player.currentWrestler) ? player.name : player.currentWrestler)
+      : unknownLabel;
+    void runAction(async () => {
+      const created = await injuriesApi.createStoryline(createPlayerId, {
+        weeks,
+        severity: createSeverity,
+        ...(note && { note }),
+      });
+      return t('injuryReport.storylineAdded', {
+        name,
+        date: formatReturnDate(created.returnsAt, i18n.language),
+      });
+    });
+  };
+
+  const describeRecovery = (run: InjuryRecoveryResult): string => {
+    if (run.status === 'alreadyRun') return t('injuryReport.recovery.alreadyRun');
+    if (run.status === 'injuriesOff') return t('injuryReport.recovery.injuriesOff');
+    const counts = t('injuryReport.recovery.counts', {
+      stamina: run.staminaRecovered ?? 0,
+      ended: run.injuriesEnded?.length ?? 0,
+      failed: run.failed ?? 0,
+    });
+    const lead = run.status === 'incomplete' ? t('injuryReport.recovery.incomplete') : t('injuryReport.recovery.done');
+    return `${lead} ${counts}`;
+  };
+
+  const handleRecovery = () => {
+    if (pending?.kind !== 'recovery') return;
+    void runAction(async () => describeRecovery(await injuriesApi.runRecovery()));
   };
 
   const handleStamina = (event: FormEvent) => {
@@ -302,11 +356,28 @@ export default function InjuryReport() {
 
   const pendingName = pending?.kind === 'stamina'
     ? (pending.row.wrestler || pending.row.name)
-    : pending ? boardName(pending.entry, unknownLabel) : '';
+    : pending && (pending.kind === 'heal' || pending.kind === 'extend')
+      ? boardName(pending.entry, unknownLabel)
+      : '';
 
   return (
     <div className="ar-page injury-report">
-      <PageHeader title={t('injuryReport.title')} subtitle={t('injuryReport.subtitle')} />
+      <PageHeader
+        title={t('injuryReport.title')}
+        subtitle={t('injuryReport.subtitle')}
+        actions={(isAdminOrModerator || isSuperAdmin) ? (
+          <>
+            {isAdminOrModerator && (
+              <Button onClick={() => openAction({ kind: 'create' })}>{t('injuryReport.addStoryline')}</Button>
+            )}
+            {isSuperAdmin && (
+              <Button variant="secondary" onClick={() => openAction({ kind: 'recovery' })}>
+                {t('injuryReport.runRecovery')}
+              </Button>
+            )}
+          </>
+        ) : undefined}
+      />
 
       {loadError && (
         <AdminNotice
@@ -395,6 +466,87 @@ export default function InjuryReport() {
               onChange={(event) => setWeeksDraft(event.target.value)}
             />
             <p className="ar-field__hint">{t('injuryReport.totalWeeksHint', { max: MAX_INJURY_WEEKS })}</p>
+          </div>
+          {noteField}
+          {actionError && <AdminNotice tone="error">{actionError}</AdminNotice>}
+        </form>
+      </Modal>
+
+      <ConfirmModal
+        open={pending?.kind === 'recovery'}
+        title={t('injuryReport.recovery.title')}
+        message={t('injuryReport.recovery.message')}
+        confirmLabel={t('injuryReport.recovery.confirm')}
+        busy={busy}
+        onConfirm={handleRecovery}
+        onCancel={closeAction}
+      >
+        {actionError && <AdminNotice tone="error">{actionError}</AdminNotice>}
+      </ConfirmModal>
+
+      <Modal
+        open={pending?.kind === 'create'}
+        onClose={closeAction}
+        title={t('injuryReport.storylineTitle')}
+        size="sm"
+        footer={(
+          <>
+            <Button variant="ghost" onClick={closeAction} disabled={busy}>{t('common.cancel', 'Cancel')}</Button>
+            <Button type="submit" form="injury-report-create" loading={busy}>
+              {t('injuryReport.save')}
+            </Button>
+          </>
+        )}
+      >
+        <form id="injury-report-create" className="ar-form" onSubmit={handleCreate} noValidate>
+          <div className="ar-field">
+            <label className="ar-field__label" htmlFor="injury-report-create-player">{t('injuryReport.columns.player')}</label>
+            <select
+              id="injury-report-create-player"
+              className="ar-input"
+              value={createPlayerId}
+              onChange={(event) => setCreatePlayerId(event.target.value)}
+            >
+              <option value="">{t('injuryReport.choosePlayer')}</option>
+              {players.map((player) => (
+                <option key={player.playerId} value={player.playerId}>
+                  {isNeedsWrestler(player.currentWrestler) ? player.name : `${player.currentWrestler} (${player.name})`}
+                </option>
+              ))}
+            </select>
+            {createAttempted && !createPlayerId && (
+              <p className="ar-field__hint" role="alert">{t('injuryReport.playerRequired')}</p>
+            )}
+          </div>
+          <div className="ar-field">
+            <label className="ar-field__label" htmlFor="injury-report-create-severity">{t('injuryReport.columns.severity')}</label>
+            <select
+              id="injury-report-create-severity"
+              className="ar-input"
+              value={createSeverity}
+              onChange={(event) => setCreateSeverity(event.target.value as InjurySeverityKey)}
+            >
+              {SEVERITIES.map((severity) => (
+                <option key={severity} value={severity}>{t(`injuryReport.severity.${severity}`)}</option>
+              ))}
+            </select>
+          </div>
+          <div className="ar-field">
+            <label className="ar-field__label" htmlFor="injury-report-create-weeks">{t('injuryReport.storylineWeeks')}</label>
+            <input
+              id="injury-report-create-weeks"
+              className="ar-input injury-report__number"
+              type="number"
+              min={1}
+              max={MAX_INJURY_WEEKS}
+              step={1}
+              value={weeksDraft}
+              onChange={(event) => setWeeksDraft(event.target.value)}
+            />
+            <p className="ar-field__hint">{t('injuryReport.storylineWeeksHint', { max: MAX_INJURY_WEEKS })}</p>
+            {createAttempted && !weeksValid && (
+              <p className="ar-field__hint" role="alert">{t('injuryReport.weeksRequired', { max: MAX_INJURY_WEEKS })}</p>
+            )}
           </div>
           {noteField}
           {actionError && <AdminNotice tone="error">{actionError}</AdminNotice>}

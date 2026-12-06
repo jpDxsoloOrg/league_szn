@@ -47,7 +47,7 @@ Every action takes an optional note that only staff see. The player gets a neutr
 
 ### Storyline injuries
 
-A storyline injury takes a wrestler off TV for an angle. It works like a match injury: the wrestler can't be booked, gets a return date on a Sunday, and shows the public injury badge. Your note on it stays private to staff. The Admin panel doesn't have a button for adding one yet: it's added through the league API. Once it's on, it shows in the Injury Report as **Storyline**, and you heal or extend it like any other.
+A storyline injury takes a wrestler off TV for an angle. It works like a match injury: the wrestler can't be booked, gets a return date on a Sunday, and shows the public injury badge. Your note on it stays private to staff. To add one, open the Injury Report and choose **Add storyline injury**: pick the player, the severity and the number of weeks, and add a note if you like. Once it's on, it shows in the Injury Report as **Storyline**, and you heal or extend it like any other.
 
 ## Staff notices
 
@@ -70,6 +70,8 @@ Deleting a completed match refunds the stamina it cost and ends any injury from 
 ## Weekly recovery
 
 Every Sunday at midnight in the league time zone, everyone's stamina recovers and injuries whose return date has come end. The players get a "You're cleared to compete" notification. It runs once a week; if the job was down, it catches up as soon as it's back.
+
+Admins can also run it on demand, for testing: on the Injury Report, choose **Run recovery now** and confirm. It makes the same once-a-week claim as the job, so it never recovers twice in one league week. You'll see how many players got stamina back and how many injuries ended.
 
 ## In the match sim
 

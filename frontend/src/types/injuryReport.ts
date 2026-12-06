@@ -97,6 +97,22 @@ export type UpdateCurrentInjuryInput =
   | { weeks: number; note?: string }
   | { returnsAt: string; note?: string };
 
+/** POST /players/{id}/injuries: a storyline injury, starting now. */
+export interface CreateStorylineInjuryInput {
+  weeks: number;
+  severity: InjurySeverityKey;
+  note?: string;
+}
+
+/** POST /admin/injury-recovery: what the weekly recovery run did. */
+export interface InjuryRecoveryResult {
+  status: 'recovered' | 'alreadyRun' | 'injuriesOff' | 'incomplete';
+  weekKey?: string;
+  staminaRecovered?: number;
+  injuriesEnded?: string[];
+  failed?: number;
+}
+
 /** An injured player a GM booked with `allowInjured: true`. */
 export interface InjuryWarning {
   code: 'PLAYER_INJURED';
