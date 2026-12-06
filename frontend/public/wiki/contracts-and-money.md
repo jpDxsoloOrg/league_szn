@@ -36,7 +36,7 @@ Contracts start as an offer from a GM. You'll get a notification, and the offer 
 - **Win bonus**: on top of your match pay when you win. A draw is not a win.
 - **Weekly salary**: paid every Sunday (league time) to everyone with an active contract that has a salary. A contract signed on a Sunday starts paying salary the following Sunday.
 
-Every match you play counts toward your contract. When you've played all the matches on a tryout or match contract, it ends and you're a free agent again. A **season contract ends with the season**: when the GMs end the season, you get a notification and you're a free agent.
+Every match you play counts toward your contract. A **simulated match** doesn't: you still get your pay and win bonus, and it still costs stamina, but it doesn't use up one of your contract's matches. When you've played all the matches on a tryout or match contract, it ends and you're a free agent again. A **season contract ends with the season**: when the GMs end the season, you get a notification and you're a free agent.
 
 If a GM deletes a completed match, the pay and bonus for it are taken back, and the match no longer counts toward your contract.
 

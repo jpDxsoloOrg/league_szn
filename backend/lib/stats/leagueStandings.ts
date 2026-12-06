@@ -43,6 +43,7 @@ export function toLeagueMatch(match: Match): LeagueMatchInput {
     losers: match.losers ?? [],
     isDraw: match.isDraw,
     teams: match.teams,
+    ...(match.resultSource && { resultSource: match.resultSource }),
   };
 }
 

@@ -18,6 +18,10 @@
  *   - Streak: consecutive wins (a draw or a loss resets it, the same as
  *     `streakFromResults`). A win that brings the streak to a multiple of
  *     STREAK_BONUS_EVERY adds STREAK_BONUS. There is no loss penalty.
+ *   - Simulated wins (`resultSource: 'simulation'`) are worth POINTS_SIM_WIN
+ *     and earn no bonuses: no quality win, and they neither extend nor break
+ *     the run towards a streak bonus. They still count as a win on the record.
+ *     Simulated draws and losses score the same as played ones.
  *
  * Opponents: when `teams` is given, a player's opponents are everyone on the
  * other teams. Without it, a decided match with several winners is read as
@@ -29,6 +33,8 @@ import { matchWinners } from '../matchResult';
 import { matchResultTime } from '../matchTime';
 
 export const POINTS_WIN = 3;
+/** A simulated win is worth a little less than a played one, and earns no bonuses. */
+export const POINTS_SIM_WIN = 2;
 export const POINTS_DRAW = 1;
 export const POINTS_LOSS = 0;
 export const QUALITY_WIN_BONUS = 1;
@@ -50,6 +56,8 @@ export interface LeagueMatchInput {
   losers: string[];
   isDraw?: boolean;
   teams?: string[][];
+  /** `simulation` when the official sim settled the match. */
+  resultSource?: 'manual' | 'simulation';
 }
 
 export interface LeaguePointsOptions {
@@ -195,6 +203,7 @@ export function computeLeagueTable(
     const winners = matchWinners(match);
     const isDraw = match.isDraw === true;
     if (!isDraw && winners.length === 0) continue;
+    const isSimulated = match.resultSource === 'simulation';
 
     const losers = isDraw ? [] : match.losers.filter((playerId) => !winners.includes(playerId));
     const players = isDraw
@@ -211,7 +220,7 @@ export function computeLeagueTable(
       (loserId) => options.isChampionAt?.(loserId, resultTime) === true,
     );
     const qualityWinners = new Set(
-      winners.filter((winnerId) => {
+      isSimulated ? [] : winners.filter((winnerId) => {
         const ownPoints = runningPoints(winnerId);
         return loserIsChampion || losers.some((loserId) => runningPoints(loserId) > ownPoints);
       }),
@@ -226,6 +235,9 @@ export function computeLeagueTable(
         resultPoints = POINTS_DRAW;
         tally.draws += 1;
         tally.winStreak = 0;
+      } else if (winners.includes(playerId) && isSimulated) {
+        resultPoints = POINTS_SIM_WIN;
+        tally.wins += 1;
       } else if (winners.includes(playerId)) {
         resultPoints = POINTS_WIN;
         tally.wins += 1;

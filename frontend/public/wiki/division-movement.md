@@ -52,6 +52,10 @@ Losing a big storyline match is part of the job, and you will never be punished 
 
 See [How Rivalry Heat Works](rivalry-heat-explained) for how a rivalry heats up.
 
+### Simulated matches don't count
+
+A match the GMs settle with the match sim doesn't count toward any promotion or relegation goal, win or lose, and it doesn't count toward your place in the end-of-season division table the GMs use for promotion. The only thing it does count for is activity: a simulated match still means you've wrestled recently.
+
 ## Standings zones
 
 Filter the standings to a single division and you'll see its **zones**:

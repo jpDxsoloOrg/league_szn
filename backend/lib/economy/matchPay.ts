@@ -9,6 +9,9 @@
  * - the match counts against the active contract (`afterMatch`); a tryout or
  *   match contract that reaches its total moves to `completed`, the player's
  *   `activeContractId` is cleared and the player is told they are a free agent.
+ *   A simulated match (`resultSource: 'simulation'`) still pays but does not
+ *   count, so the settlement records no `contractId` and a revert has no
+ *   count to roll back.
  *
  * Where the writes go: NOT in the result transaction. `tx.postLedgerEntry`
  * refuses a unit of work that also writes the player's row, and recordResult's
@@ -74,6 +77,8 @@ export interface PlayerPayInput {
   /** The player's active contract, or undefined for a free agent. */
   contract?: Pick<Contract, 'contractId' | 'type' | 'status' | 'matchesPlayed' | 'matchesTotal' | 'perMatchPay' | 'winBonus'>;
   settings: Pick<EconomySettings, 'freeAgentWinBonus'>;
+  /** False for a simulated match: it pays, but does not use up a contract match. Defaults to true. */
+  countsAgainstContract?: boolean;
 }
 
 export interface PlayerPayPlan {
@@ -117,7 +122,7 @@ export function planPlayerPay(input: PlayerPayInput): PlayerPayPlan {
     });
   }
 
-  if (!contract) return { playerId, postings };
+  if (!contract || input.countsAgainstContract === false) return { playerId, postings };
   const counted = afterMatch(contract);
   return {
     playerId,
@@ -216,6 +221,7 @@ async function loadPlayerPlan(
     isDraw: match.isDraw === true,
     contract,
     settings,
+    countsAgainstContract: match.resultSource !== 'simulation',
   });
   return { ...plan, contractUpdate: plan.contractCount !== undefined, player, staleContractId };
 }

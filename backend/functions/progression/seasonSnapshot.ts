@@ -89,6 +89,7 @@ export function rankBySeasonRecord(standings: readonly SeasonStanding[]): Map<st
  * player is credited only for results since they joined the division (PRL-09).
  * Every player feeds the tables as an opponent; only `rankedPlayers` with at
  * least one credited match rank, within their own division. Ties share a rank.
+ * Simulated matches are left out: they never count toward promotion or relegation.
  */
 export function rankDivisionsByLeaguePoints(
   seasonMatches: readonly Match[],
@@ -96,7 +97,8 @@ export function rankDivisionsByLeaguePoints(
   rankedPlayers: readonly Player[],
   isChampionAt: IsChampionAt,
 ): Map<string, number> {
-  const divisionRows = computeDivisionLeagues(seasonMatches.map(toLeagueMatch), allPlayers, isChampionAt);
+  const playedMatches = seasonMatches.filter((match) => match.resultSource !== 'simulation');
+  const divisionRows = computeDivisionLeagues(playedMatches.map(toLeagueMatch), allPlayers, isChampionAt);
   const rowsByDivision = new Map<string, LeagueRow[]>();
   for (const player of rankedPlayers) {
     const row = divisionRows.get(player.playerId);

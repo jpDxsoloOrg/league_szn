@@ -86,6 +86,12 @@ export interface ProgressionMatchInput {
    * loader). A LOSS in such a match is ignored by relegation metrics.
    */
   isHotAngle?: boolean;
+  /**
+   * Settled by the official sim (set by the loader). Simulated matches never
+   * count toward promotion, relegation or call-up goals; they only keep a
+   * player off the `daysSinceLastMatch` inactivity clock, since they did compete.
+   */
+  isSimulated?: boolean;
 }
 
 /** One promo the player authored. */
@@ -328,7 +334,8 @@ function bestContenderRank(ranks: readonly number[] | undefined): number | null 
  * goals pair it with 'atMost'.
  *
  * `lossPct`, `currentLossStreak`, `losses` and `currentWinlessStreak` skip
- * hot-angle losses (house rule).
+ * hot-angle losses (house rule). Every metric but `daysSinceLastMatch` skips
+ * simulated matches.
  */
 export function computeMetric(
   metric: ProgressionMetric,
@@ -336,7 +343,10 @@ export function computeMetric(
   params: ProgressionGoalParams = {},
   window: ProgressionWindow = ALL_TIME_WINDOW,
 ): number | null {
-  const { matches, promos, challenges } = applyWindow(inputs, window);
+  const windowed = applyWindow(inputs, window);
+  const { promos, challenges } = windowed;
+  if (metric === 'daysSinceLastMatch') return daysSinceLastMatch(windowed.matches, inputs.asOf, window.since);
+  const matches = windowed.matches.filter((match) => match.isSimulated !== true);
 
   switch (metric) {
     case 'matchesCompeted':
@@ -353,8 +363,6 @@ export function computeMetric(
       return relegationMatches(matches).filter((match) => match.result === 'loss').length;
     case 'currentWinlessStreak':
       return currentWinlessStreak(matches);
-    case 'daysSinceLastMatch':
-      return daysSinceLastMatch(matches, inputs.asOf, window.since);
     case 'avgStarRatingBelow': {
       const average = averageStarRating(matches, params.minRatedMatches ?? DEFAULT_MIN_RATED_MATCHES);
       return average === null ? null : MAX_STAR_RATING - average;
