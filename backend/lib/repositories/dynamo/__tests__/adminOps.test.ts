@@ -74,4 +74,36 @@ describe('dynamoClearAllData', () => {
     expect(Object.keys(results).sort()).toEqual([...EXPORT_DATASET_KEYS].sort());
     expect(mockScanAll.mock.calls.every(([params]) => typeof params.TableName === 'string')).toBe(true);
   });
+
+  it('escapes key names so reserved words like `date` work, and deletes the items', async () => {
+    mockScanAll.mockImplementation(async (params: {
+      TableName: string;
+      ProjectionExpression: string;
+      ExpressionAttributeNames: Record<string, string>;
+    }) => {
+      // Like DynamoDB: a bare reserved word in the projection is refused.
+      if (/\bdate\b/.test(params.ProjectionExpression)) {
+        throw new Error('reserved keyword: date');
+      }
+      if (params.TableName === 'table-MATCHES') {
+        return [
+          { matchId: 'm1', date: '2026-01-01' },
+          { matchId: 'm2', date: '2026-01-02' },
+        ];
+      }
+      return [];
+    });
+
+    const results = await dynamoClearAllData();
+
+    expect(results.matches).toEqual({ deleted: 2, errors: 0 });
+    const matchesScan = mockScanAll.mock.calls.find(([p]) => p.TableName === 'table-MATCHES')![0];
+    expect(matchesScan.ProjectionExpression).toBe('#k0, #k1');
+    expect(matchesScan.ExpressionAttributeNames).toEqual({ '#k0': 'matchId', '#k1': 'date' });
+    const matchDeletes = mockDelete.mock.calls.filter(([p]) => p.TableName === 'table-MATCHES');
+    expect(matchDeletes.map(([p]) => p.Key)).toEqual([
+      { matchId: 'm1', date: '2026-01-01' },
+      { matchId: 'm2', date: '2026-01-02' },
+    ]);
+  });
 });
