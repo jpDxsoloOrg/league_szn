@@ -47,7 +47,7 @@ Jede Aktion nimmt eine optionale Notiz, die nur das Staff sieht. Der Spieler bek
 
 ### Storyline-Verletzungen
 
-Eine Storyline-Verletzung nimmt einen Wrestler für einen Angle aus dem TV. Sie wirkt wie eine Match-Verletzung: Der Wrestler kann nicht gebucht werden, bekommt ein Rückkehrdatum an einem Sonntag und zeigt das öffentliche Verletzungsabzeichen. Deine Notiz dazu sieht nur das Staff. Im Admin-Bereich gibt es noch keinen Button, um eine anzulegen: Sie wird über die Liga-API angelegt. Danach steht sie im Verletzungsbericht als **Storyline**, und du heilst oder verlängerst sie wie jede andere.
+Eine Storyline-Verletzung nimmt einen Wrestler für einen Angle aus dem TV. Sie wirkt wie eine Match-Verletzung: Der Wrestler kann nicht gebucht werden, bekommt ein Rückkehrdatum an einem Sonntag und zeigt das öffentliche Verletzungsabzeichen. Deine Notiz dazu sieht nur das Staff. Zum Anlegen öffnest du den Verletzungsbericht und wählst **Storyline-Verletzung anlegen**: Wähle den Spieler, die Schwere und die Zahl der Wochen und ergänze bei Bedarf eine Notiz. Danach steht sie im Verletzungsbericht als **Storyline**, und du heilst oder verlängerst sie wie jede andere.
 
 ## Hinweise ans Staff
 
@@ -70,6 +70,8 @@ Löschst du ein abgeschlossenes Match, wird die Ausdauer zurückgegeben, die es 
 ## Wöchentliche Erholung
 
 Jeden Sonntag um Mitternacht in der Zeitzone der Liga erholt sich die Ausdauer aller, und Verletzungen, deren Rückkehrdatum erreicht ist, enden. Die Spieler bekommen die Benachrichtigung, dass sie wieder einsatzbereit sind. Das läuft einmal pro Woche; war der Job ausgefallen, holt er es nach, sobald er wieder läuft.
+
+Admins können sie zum Testen auch sofort auslösen: Wähle im Verletzungsbericht **Erholung jetzt ausführen** und bestätige. Sie nutzt denselben Wochen-Anspruch wie der Job und läuft daher nie zweimal in einer Ligawoche. Du siehst, bei wie vielen Spielern die Ausdauer gestiegen ist und wie viele Verletzungen geendet sind.
 
 ## In der Match-Simulation
 

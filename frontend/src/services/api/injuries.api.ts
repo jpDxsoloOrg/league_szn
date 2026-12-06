@@ -2,7 +2,9 @@ import { API_BASE_URL, fetchWithAuth } from './apiClient';
 // INJ-11 board types live in types/injuryReport; INJ-12 player types in types/injury.
 import type {
   AdjustStaminaResult,
+  CreateStorylineInjuryInput,
   Injury,
+  InjuryRecoveryResult,
   InjuryBoardEntry,
   UpdateCurrentInjuryInput,
 } from '../../types/injuryReport';
@@ -64,6 +66,19 @@ export const injuriesApi = {
       method: 'PATCH',
       body: JSON.stringify(note ? { stamina, note } : { stamina }),
     });
+  },
+
+  /** POST /players/{id}/injuries (Moderator and Admin): puts a storyline injury on a player, starting now. */
+  createStoryline: async (playerId: string, input: CreateStorylineInjuryInput): Promise<Injury> => {
+    return fetchWithAuth(`${API_BASE_URL}/players/${encodeURIComponent(playerId)}/injuries`, {
+      method: 'POST',
+      body: JSON.stringify(input),
+    });
+  },
+
+  /** POST /admin/injury-recovery (Admin only): runs this league week's recovery now, once per week. */
+  runRecovery: async (): Promise<InjuryRecoveryResult> => {
+    return fetchWithAuth(`${API_BASE_URL}/admin/injury-recovery`, { method: 'POST' });
   },
 
   // INJ-12: the player-facing side.

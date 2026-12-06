@@ -2,7 +2,13 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-const { mockListActive, mockHeal, mockUpdateCurrent, mockAdjustStamina, mockGetConfig, mockGetPlayers } = vi.hoisted(() => ({
+const {
+  mockListActive, mockHeal, mockUpdateCurrent, mockAdjustStamina, mockGetConfig, mockGetPlayers,
+  mockCreateStoryline, mockRunRecovery, mockUseAuth,
+} = vi.hoisted(() => ({
+  mockCreateStoryline: vi.fn(),
+  mockRunRecovery: vi.fn(),
+  mockUseAuth: vi.fn(),
   mockListActive: vi.fn(),
   mockHeal: vi.fn(),
   mockUpdateCurrent: vi.fn(),
@@ -18,8 +24,11 @@ vi.mock('../../../services/api/injuries.api', () => ({
     updateCurrent: mockUpdateCurrent,
     adjustStamina: mockAdjustStamina,
     getConfig: mockGetConfig,
+    createStoryline: mockCreateStoryline,
+    runRecovery: mockRunRecovery,
   },
 }));
+vi.mock('../../../contexts/AuthContext', () => ({ useAuth: mockUseAuth }));
 vi.mock('../../../services/api', () => ({ playersApi: { getAll: mockGetPlayers } }));
 vi.mock('react-i18next', async () => (await import('./i18nMock')).i18nMock);
 
@@ -53,6 +62,7 @@ const roster = [
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mockUseAuth.mockReturnValue({ isAdminOrModerator: true, isSuperAdmin: true });
   mockListActive.mockResolvedValue([entry]);
   mockGetPlayers.mockResolvedValue(roster);
   mockGetConfig.mockResolvedValue({ settings: { maxStamina: 100 }, history: [] });
@@ -110,5 +120,115 @@ describe('InjuryReport', () => {
     await userEvent.click(screen.getByRole('button', { name: 'injuryReport.save' }));
 
     await waitFor(() => expect(mockAdjustStamina).toHaveBeenCalledWith('p2', 55, undefined));
+  });
+
+  describe('add storyline injury', () => {
+    const openForm = async () => {
+      render(<InjuryReport />);
+      await userEvent.click(await screen.findByRole('button', { name: 'injuryReport.addStoryline' }));
+      return screen.findByRole('dialog');
+    };
+
+    it('saves a valid storyline injury and reloads the board', async () => {
+      mockCreateStoryline.mockResolvedValue({ ...entry.injury, source: 'storyline', returnsAt });
+      const dialog = await openForm();
+      await userEvent.selectOptions(within(dialog).getByLabelText('injuryReport.columns.player'), 'p2');
+      await userEvent.selectOptions(within(dialog).getByLabelText('injuryReport.columns.severity'), 'major');
+      await userEvent.type(within(dialog).getByLabelText('injuryReport.storylineWeeks'), '3');
+      await userEvent.type(within(dialog).getByLabelText('injuryReport.note'), ' Attacked backstage ');
+      await userEvent.click(within(dialog).getByRole('button', { name: 'injuryReport.save' }));
+
+      await waitFor(() => expect(mockCreateStoryline).toHaveBeenCalledWith('p2', {
+        weeks: 3,
+        severity: 'major',
+        note: 'Attacked backstage',
+      }));
+      await waitFor(() => expect(mockListActive).toHaveBeenCalledTimes(2));
+    });
+
+    it('leaves the note out when it is empty', async () => {
+      mockCreateStoryline.mockResolvedValue({ ...entry.injury, returnsAt });
+      const dialog = await openForm();
+      await userEvent.selectOptions(within(dialog).getByLabelText('injuryReport.columns.player'), 'p1');
+      await userEvent.type(within(dialog).getByLabelText('injuryReport.storylineWeeks'), '1');
+      await userEvent.click(within(dialog).getByRole('button', { name: 'injuryReport.save' }));
+
+      await waitFor(() => expect(mockCreateStoryline).toHaveBeenCalledWith('p1', { weeks: 1, severity: 'minor' }));
+    });
+
+    it('refuses to save without a player or weeks', async () => {
+      const dialog = await openForm();
+      await userEvent.click(within(dialog).getByRole('button', { name: 'injuryReport.save' }));
+
+      expect(await within(dialog).findByText('injuryReport.playerRequired')).toBeInTheDocument();
+      expect(within(dialog).getByText('injuryReport.weeksRequired')).toBeInTheDocument();
+      expect(mockCreateStoryline).not.toHaveBeenCalled();
+    });
+
+    it('refuses weeks outside 1 to 52', async () => {
+      const dialog = await openForm();
+      await userEvent.selectOptions(within(dialog).getByLabelText('injuryReport.columns.player'), 'p2');
+      await userEvent.type(within(dialog).getByLabelText('injuryReport.storylineWeeks'), '53');
+      await userEvent.click(within(dialog).getByRole('button', { name: 'injuryReport.save' }));
+
+      expect(await within(dialog).findByText('injuryReport.weeksRequired')).toBeInTheDocument();
+      expect(mockCreateStoryline).not.toHaveBeenCalled();
+    });
+
+    it('is offered to moderators too', async () => {
+      mockUseAuth.mockReturnValue({ isAdminOrModerator: true, isSuperAdmin: false });
+      render(<InjuryReport />);
+      expect(await screen.findByRole('button', { name: 'injuryReport.addStoryline' })).toBeInTheDocument();
+    });
+
+    it('is hidden from people who are not staff', async () => {
+      mockUseAuth.mockReturnValue({ isAdminOrModerator: false, isSuperAdmin: false });
+      render(<InjuryReport />);
+      await screen.findByRole('table', { name: 'injuryReport.activeTitle' });
+      expect(screen.queryByRole('button', { name: 'injuryReport.addStoryline' })).not.toBeInTheDocument();
+    });
+  });
+
+  describe('run recovery now', () => {
+    it('asks for confirmation, then runs and shows the counts', async () => {
+      mockRunRecovery.mockResolvedValue({
+        status: 'recovered', weekKey: '2026-12-06', staminaRecovered: 4, injuriesEnded: ['a', 'b'], failed: 0,
+      });
+      render(<InjuryReport />);
+      await userEvent.click(await screen.findByRole('button', { name: 'injuryReport.runRecovery' }));
+      const dialog = await screen.findByRole('dialog');
+      expect(mockRunRecovery).not.toHaveBeenCalled();
+      await userEvent.click(within(dialog).getByRole('button', { name: 'injuryReport.recovery.confirm' }));
+
+      await waitFor(() => expect(mockRunRecovery).toHaveBeenCalledTimes(1));
+      expect(await screen.findByText(/injuryReport\.recovery\.done/)).toBeInTheDocument();
+      await waitFor(() => expect(mockListActive).toHaveBeenCalledTimes(2));
+    });
+
+    it('does not run when the confirmation is cancelled', async () => {
+      render(<InjuryReport />);
+      await userEvent.click(await screen.findByRole('button', { name: 'injuryReport.runRecovery' }));
+      const dialog = await screen.findByRole('dialog');
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+
+      expect(mockRunRecovery).not.toHaveBeenCalled();
+    });
+
+    it('says so when this week has already run', async () => {
+      mockRunRecovery.mockResolvedValue({ status: 'alreadyRun', weekKey: '2026-12-06' });
+      render(<InjuryReport />);
+      await userEvent.click(await screen.findByRole('button', { name: 'injuryReport.runRecovery' }));
+      const dialog = await screen.findByRole('dialog');
+      await userEvent.click(within(dialog).getByRole('button', { name: 'injuryReport.recovery.confirm' }));
+
+      expect(await screen.findByText('injuryReport.recovery.alreadyRun')).toBeInTheDocument();
+    });
+
+    it('is hidden from moderators', async () => {
+      mockUseAuth.mockReturnValue({ isAdminOrModerator: true, isSuperAdmin: false });
+      render(<InjuryReport />);
+      await screen.findByRole('table', { name: 'injuryReport.activeTitle' });
+      expect(screen.queryByRole('button', { name: 'injuryReport.runRecovery' })).not.toBeInTheDocument();
+    });
   });
 });
