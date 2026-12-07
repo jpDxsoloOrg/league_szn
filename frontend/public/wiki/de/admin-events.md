@@ -39,7 +39,8 @@ Oben auf der Event-Seite findet das Team außerdem diese Steuerelemente:
 
 - **Event-Status** — Bevorstehend, Laufend, Abgeschlossen oder Abgesagt. Beim Eintragen von Ergebnissen läuft das von selbst: Das erste Ergebnis setzt Laufend, das letzte Abgeschlossen
 - **Datum und Ort bearbeiten** — Ändere eines von beiden
-- **Anmeldung sperren** — Stoppt die Anmeldungen; **Anmeldung freigeben** öffnet sie wieder
+- **Anmeldung öffnen** — Neue Events starten mit geschlossener Anmeldung. Beim Öffnen können sich Wrestler anmelden, und im Liga-Discord erscheint eine @everyone-Ankündigung. Erneutes Öffnen nach einer Sperre postet erneut
+- **Anmeldung sperren** — Stoppt die Anmeldungen, bis du sie wieder öffnest
 - **Löschen** — Entfernt das Event. Ein Event mit abgeschlossenen Matches kannst du nicht löschen. Seine ungespielten Matches bleiben und werden zu einzelnen Matches
 
 Ergebnisse trägst du mit **Ergebnis eintragen** am jeweiligen Match ein. Siehe [Ergebnisse eintragen](admin-record-results).

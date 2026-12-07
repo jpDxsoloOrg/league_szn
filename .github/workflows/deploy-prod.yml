@@ -88,6 +88,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           PROD_ACM_CERTIFICATE_ARN: ${{ secrets.PROD_ACM_CERTIFICATE_ARN }}
           ADMIN_SETUP_KEY: ${{ secrets.ADMIN_SETUP_KEY }}
+          DISCORD_SIGNUPS_WEBHOOK_URL: ${{ secrets.DISCORD_SIGNUPS_WEBHOOK_URL }}
 
       - name: Check generated stacks against resource limits
         working-directory: backend
@@ -108,6 +109,7 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           PROD_ACM_CERTIFICATE_ARN: ${{ secrets.PROD_ACM_CERTIFICATE_ARN }}
           ADMIN_SETUP_KEY: ${{ secrets.ADMIN_SETUP_KEY }}
+          DISCORD_SIGNUPS_WEBHOOK_URL: ${{ secrets.DISCORD_SIGNUPS_WEBHOOK_URL }}
 
       # API Gateway Deployments are snapshots taken before CloudFormation cleanup,
       # so a deploy that removes gateway paths leaves them on the stage until a

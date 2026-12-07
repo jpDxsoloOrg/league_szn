@@ -210,6 +210,7 @@ export class DynamoLeagueOpsRepository implements LeagueOpsRepository {
         seasonId: input.seasonId,
         companyIds: input.companyIds,
         showId: input.showId,
+        ...(input.checkInsLocked ? { checkInsLocked: true } : {}),
         matchCards: [],
         createdAt: now,
         updatedAt: now,

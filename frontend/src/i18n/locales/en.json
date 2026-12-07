@@ -2141,7 +2141,8 @@
       },
       "lockSignups": {
         "lock": "Lock sign-ups",
-        "unlock": "Unlock sign-ups",
+        "unlock": "Open sign-ups",
+        "unlockHint": "Opening sign-ups posts an @everyone announcement in Discord.",
         "error": "Failed to update sign-ups."
       },
       "loadEventsError": "Failed to load events.",

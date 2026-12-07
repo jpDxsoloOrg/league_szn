@@ -39,7 +39,8 @@ Staff also get these controls at the top of the event page:
 
 - **Event status** — Upcoming, In Progress, Completed or Cancelled. Recording results moves this along for you: the first result sets In Progress, and the last one sets Completed
 - **Edit date and venue** — Change either one
-- **Lock sign-ups** — Stops check-ins; **Unlock sign-ups** reopens them
+- **Open sign-ups** — New events start with sign-ups closed. Opening them lets wrestlers check in and posts an @everyone announcement in the league Discord. Opening them again after a lock posts again
+- **Lock sign-ups** — Stops check-ins until you open them again
 - **Delete** — Removes the event. You can't delete an event that has completed matches. Its unplayed matches stay and become standalone matches
 
 Record results with **Record Result** on each match. See [Record Results](admin-record-results).

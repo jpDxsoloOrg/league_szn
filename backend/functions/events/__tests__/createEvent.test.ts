@@ -61,6 +61,8 @@ describe('createEvent', () => {
     expect(body.date).toBe('2025-04-06');
     expect(body.status).toBe('upcoming');
     expect(body.matchCards).toEqual([]);
+    // Sign-ups start closed until a GM opens them (which posts to Discord).
+    expect(body.checkInsLocked).toBe(true);
     expect(body.venue).toBeUndefined();
     expect(body.createdAt).toBeDefined();
     expect(body.updatedAt).toBeDefined();
