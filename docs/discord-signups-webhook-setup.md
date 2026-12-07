@@ -11,7 +11,7 @@ There is no bot to invite and nothing to host. Discord calls this a channel **we
 
 You need the **Manage Webhooks** permission on the server. Server owners and admins have it.
 
-1. In Discord, find the channel where the announcements should go (for example `#announcements` or `#sign-ups`).
+1. In Discord, go to the **`#gamingchat`** channel. That's where the announcements will go.
 2. Hover over the channel name and click the **gear icon** (Edit Channel).
 3. Go to **Integrations**, then **Webhooks**.
 4. Click **New Webhook**. Discord creates one with a random name.
