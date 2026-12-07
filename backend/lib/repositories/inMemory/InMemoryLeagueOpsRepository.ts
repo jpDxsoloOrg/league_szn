@@ -99,6 +99,7 @@ function createEventsSubRepo(): EventsCrud {
         seasonId: input.seasonId,
         companyIds: input.companyIds,
         showId: input.showId,
+        ...(input.checkInsLocked ? { checkInsLocked: true } : {}),
         matchCards: [],
         createdAt: now,
         updatedAt: now,

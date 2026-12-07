@@ -5,6 +5,7 @@ import { success, badRequest, conflict, notFound, serverError } from '../../lib/
 import { parseBody } from '../../lib/parseBody';
 import { normalizeCalendarDate } from '../../lib/calendarDate';
 import type { EventPatch } from '../../lib/repositories/LeagueOpsRepository';
+import { postSignupsOpen } from '../../lib/discord';
 
 interface UpdateEventBody {
   name?: string;
@@ -113,6 +114,11 @@ export const handler: APIGatewayProxyHandler = async (event) => {
     const updated = body.expectedMatchCards
       ? await events.update(eventId, patch, { expectedMatchCards: body.expectedMatchCards })
       : await events.update(eventId, patch);
+
+    // Opening sign-ups on an upcoming event announces it on Discord.
+    if (existing.checkInsLocked === true && updated.checkInsLocked === false && updated.status === 'upcoming') {
+      await postSignupsOpen(updated);
+    }
 
     return success(updated);
   } catch (err) {

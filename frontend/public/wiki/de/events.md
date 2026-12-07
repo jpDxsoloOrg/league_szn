@@ -29,7 +29,7 @@ Klicke auf ein Event für die vollständigen Details:
 
 ## Gebucht werden
 
-Angemeldete Wrestler sehen auf der Event-Seite **Bist du dabei?**. Wähle **Verfügbar**, **Vielleicht** oder **Nicht verfügbar**. Um gebucht zu werden, klicke auf **Verfügbar**. Du kannst deine Antwort ändern oder mit **Antwort zurücksetzen** löschen, bis das Event abgeschlossen oder abgesagt ist oder das Liga-Team die Anmeldung sperrt.
+Angemeldete Wrestler sehen auf der Event-Seite **Bist du dabei?**. Wähle **Verfügbar**, **Vielleicht** oder **Nicht verfügbar**. Um gebucht zu werden, klicke auf **Verfügbar**. Du kannst deine Antwort ändern oder mit **Antwort zurücksetzen** löschen, bis das Event abgeschlossen oder abgesagt ist oder das Liga-Team die Anmeldung sperrt. Neue Events öffnen die Anmeldung, wenn das Liga-Team sie freigibt; dazu kommt ein @everyone-Ping im Liga-Discord.
 
 Manche Matches haben offene Plätze. Angemeldete Wrestler können einen Platz belegen und wieder freigeben, pro Event ist ein Platz möglich.
 

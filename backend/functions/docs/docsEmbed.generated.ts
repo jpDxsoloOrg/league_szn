@@ -3208,6 +3208,7 @@ paths:
     post:
       tags: [Events]
       summary: Create event
+      description: 'New events start with sign-ups closed (\`checkInsLocked: true\`).'
       security: [{ BearerAuth: [] }]
       requestBody:
         content:
@@ -3240,6 +3241,7 @@ paths:
     put:
       tags: [Events]
       summary: Update event
+      description: 'Setting \`checkInsLocked\` to false on a locked upcoming event opens sign-ups and posts an @everyone announcement to the Discord channel webhook in \`DISCORD_SIGNUPS_WEBHOOK_URL\`, when set. A failed post does not fail the update.'
       security: [{ BearerAuth: [] }]
       parameters:
         - name: eventId

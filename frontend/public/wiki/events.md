@@ -29,7 +29,7 @@ Click on any event to see its full details:
 
 ## Getting Booked
 
-Signed-in wrestlers see **Will you be there?** on the event page. Choose **Available**, **Tentative** or **Unavailable**. To get booked, click **Available**. You can change your answer or use **Clear my response** until the event is completed or cancelled, or until staff lock sign-ups.
+Signed-in wrestlers see **Will you be there?** on the event page. Choose **Available**, **Tentative** or **Unavailable**. To get booked, click **Available**. You can change your answer or use **Clear my response** until the event is completed or cancelled, or until staff lock sign-ups. New events open for sign-ups when staff open them; you'll get an @everyone ping in the league Discord.
 
 Some matches have open spots. Signed-in wrestlers can claim a spot and release it again, with one spot per event.
 

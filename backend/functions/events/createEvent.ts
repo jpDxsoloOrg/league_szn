@@ -107,6 +107,9 @@ export const handler: APIGatewayProxyHandler = async (event) => {
       }
     }
 
+    // Sign-ups start closed. Opening them (PUT checkInsLocked: false) posts to Discord.
+    input.checkInsLocked = true;
+
     const item = await events.create(input);
     return created(item);
   } catch (err) {

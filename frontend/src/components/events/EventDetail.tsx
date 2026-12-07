@@ -894,7 +894,7 @@ export default function EventDetail() {
   });
   const recordingMatch = recordingMatchId ? scheduledMatchesById.get(recordingMatchId) : undefined;
   const lockLabel = eventData.checkInsLocked
-    ? t('events.admin.lockSignups.unlock', 'Unlock sign-ups')
+    ? t('events.admin.lockSignups.unlock', 'Open sign-ups')
     : t('events.admin.lockSignups.lock', 'Lock sign-ups');
   const hasOpenSlot = enrichedMatches.some((match) => match.matchData?.slots?.some((slot) => !slot.playerId));
   const hasCompletedMatch = enrichedMatches.some((match) => match.matchData?.status === 'completed');
@@ -998,6 +998,11 @@ export default function EventDetail() {
             <p className="event-manage__notice" role="status">
               <Lock aria-hidden="true" size={16} />
               {t('events.checkIn.lockedByAdmin', 'Sign-ups are closed for this event.')}
+            </p>
+          )}
+          {eventData.checkInsLocked && eventData.status === 'upcoming' && (
+            <p className="event-manage__hint">
+              {t('events.admin.lockSignups.unlockHint', 'Opening sign-ups posts an @everyone announcement in Discord.')}
             </p>
           )}
           {manageError && <p className="event-detail-error" role="alert">{manageError}</p>}

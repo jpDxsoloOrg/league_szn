@@ -24,6 +24,8 @@ export interface EventCreateInput {
   seasonId?: string;
   companyIds?: string[];
   showId?: string;
+  /** New events start with sign-ups closed until a GM opens them. */
+  checkInsLocked?: boolean;
 }
 
 export interface EventUpdateOptions {

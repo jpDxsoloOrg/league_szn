@@ -77,6 +77,8 @@ provider:
     COGNITO_CLIENT_ID: !Ref LeagueUserPoolClient
     # Empty when unset, which makes /auth/setup reject every request.
     ADMIN_SETUP_KEY: ${env:ADMIN_SETUP_KEY, ''}
+    # Discord channel webhook for "sign-ups are open" posts. Empty: no posts.
+    DISCORD_SIGNUPS_WEBHOOK_URL: ${env:DISCORD_SIGNUPS_WEBHOOK_URL, ''}
     ALLOWED_ORIGIN: ${self:custom.allowedOrigin.${self:provider.stage}, 'https://leagueszn.jpdxsolo.com'}
   iam:
     role:

@@ -441,6 +441,14 @@ describe('EventDetail', () => {
     expect(notice).toHaveAttribute('role', 'status');
   });
 
+  it('offers to open sign-ups on a locked event and says it posts to Discord', async () => {
+    api.getEvent.mockResolvedValue({ ...eventWithMatch, status: 'upcoming', checkInsLocked: true });
+    renderDetail();
+
+    expect(await screen.findByRole('button', { name: /open sign-ups/i })).toBeInTheDocument();
+    expect(screen.getByText('Opening sign-ups posts an @everyone announcement in Discord.')).toBeInTheDocument();
+  });
+
   describe('a card whose match is gone', () => {
     const withDeadCard = (status = 'upcoming') => {
       const event = eventWithCard([['m1', 'opener'], ['gone', 'midcard'], ['m3', 'main-event']], status);
@@ -516,7 +524,7 @@ describe('EventDetail', () => {
     await user.click(moveDown('m1'));
     finishLock({ checkInsLocked: true });
 
-    await screen.findByRole('button', { name: /unlock sign-ups/i });
+    await screen.findByRole('button', { name: /open sign-ups/i });
     expect(shownOrder(container)).toEqual(['m2', 'm1']);
   });
 

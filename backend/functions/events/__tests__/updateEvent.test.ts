@@ -3,10 +3,13 @@ import type { APIGatewayProxyEvent, Context, Callback } from 'aws-lambda';
 
 // ─── Mocks ───────────────────────────────────────────────────────────
 
-const { mockGet, mockUpdate } = vi.hoisted(() => ({
+const { mockGet, mockUpdate, mockPostSignupsOpen } = vi.hoisted(() => ({
   mockGet: vi.fn(),
   mockUpdate: vi.fn(),
+  mockPostSignupsOpen: vi.fn(),
 }));
+
+vi.mock('../../../lib/discord', () => ({ postSignupsOpen: mockPostSignupsOpen }));
 
 vi.mock('../../../lib/dynamodb', () => ({
   dynamoDb: {
@@ -288,6 +291,56 @@ describe('updateEvent', () => {
 
       expect(result!.statusCode).toBe(400);
       expect(mockUpdate).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('opening sign-ups', () => {
+    const base = { eventId: 'e1', name: 'Mayhem Monday', date: '2026-12-14', status: 'upcoming' };
+    const openSignups = () => updateEvent(
+      makeEvent({ pathParameters: { eventId: 'e1' }, body: JSON.stringify({ checkInsLocked: false }) }),
+      ctx,
+      cb,
+    );
+
+    it('posts to Discord when a locked upcoming event is opened', async () => {
+      mockGet.mockResolvedValue({ Item: { ...base, checkInsLocked: true } });
+      mockUpdate.mockResolvedValue({ Attributes: { ...base, checkInsLocked: false } });
+
+      const result = await openSignups();
+
+      expect(result!.statusCode).toBe(200);
+      expect(mockPostSignupsOpen).toHaveBeenCalledWith(expect.objectContaining({ eventId: 'e1', name: 'Mayhem Monday' }));
+    });
+
+    it('does not post when sign-ups were already open', async () => {
+      mockGet.mockResolvedValue({ Item: { ...base } });
+      mockUpdate.mockResolvedValue({ Attributes: { ...base, checkInsLocked: false } });
+
+      await openSignups();
+
+      expect(mockPostSignupsOpen).not.toHaveBeenCalled();
+    });
+
+    it('does not post for an event that is no longer upcoming', async () => {
+      mockGet.mockResolvedValue({ Item: { ...base, status: 'completed', checkInsLocked: true } });
+      mockUpdate.mockResolvedValue({ Attributes: { ...base, status: 'completed', checkInsLocked: false } });
+
+      await openSignups();
+
+      expect(mockPostSignupsOpen).not.toHaveBeenCalled();
+    });
+
+    it('does not post when sign-ups are locked', async () => {
+      mockGet.mockResolvedValue({ Item: { ...base } });
+      mockUpdate.mockResolvedValue({ Attributes: { ...base, checkInsLocked: true } });
+
+      await updateEvent(
+        makeEvent({ pathParameters: { eventId: 'e1' }, body: JSON.stringify({ checkInsLocked: true }) }),
+        ctx,
+        cb,
+      );
+
+      expect(mockPostSignupsOpen).not.toHaveBeenCalled();
     });
   });
 });
